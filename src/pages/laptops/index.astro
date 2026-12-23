@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ModelCard from '../../components/ModelCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getIncludes, getModels } from '../../lib/content';
+
+const models = getModels();
+const includes = getIncludes();
+---
+
+<BaseLayout
+  title="Laptop Models | Kochi Laptops"
+  description="Business laptops for every role: Entry-level, Professional and Premium. Gen 8+ processors and Windows 11 preloaded, rented monthly in Kochi and Ernakulam."
+>
+  <PageHero
+    breadcrumb={[{ label: 'Home', href: '/' }, { label: 'Laptop Models' }]}
+    eyebrow="Laptop models"
+    title="Business laptops for every role."
+    sub="Three categories, all with 8th Gen or newer processors and Windows 11 preloaded. Exact models depend on current stock."
+  />
+
+  <section class="section section--soft models-section">
+    <div class="wrap">
+      <div class="g3">
+        {models.map((model) => <ModelCard model={model} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head rv">
+        <p class="eyebrow">Every laptop includes</p>
+        <h2 class="h2">The basics are already sorted.</h2>
+      </div>
+      <div class="g4">
+        {
+          includes.map((item) => (
+            <div class="card rv include">
+              <span class="include-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg>
+              </span>
+              <h3 class="include-title">{item.t}</h3>
+              <p class="include-desc">{item.d}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand topGap={false} />
+</BaseLayout>
+
+<style>
+  .models-section {
+    padding: 100px 0 120px;
+  }
+
+  .section-head {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 720px;
+    margin-bottom: 52px;
+  }
+
+  .include {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 26px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+  }
+
+  .include-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--navy-700);
+    color: var(--orange);
+  }
+
+  .include-title {
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .include-desc {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-2);
+  }
+</style>

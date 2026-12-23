@@ -1,0 +1,74 @@
+---
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: Crumb[];
+  tone?: 'dark' | 'light';
+}
+
+const { items, tone = 'dark' } = Astro.props;
+---
+
+<nav class:list={['breadcrumb', `breadcrumb--${tone}`]} aria-label="Breadcrumb">
+  <ol>
+    {
+      items.map((item, i) => (
+        <li>
+          {item.href ? <a href={item.href}>{item.label}</a> : <span aria-current="page">{item.label}</span>}
+          {i < items.length - 1 && <span class="sep" aria-hidden="true">/</span>}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<style>
+  .breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+  }
+
+  .breadcrumb li {
+    display: flex;
+    gap: 8px;
+  }
+
+  .breadcrumb a {
+    text-decoration: none;
+  }
+
+  .breadcrumb--dark,
+  .breadcrumb--dark a {
+    color: var(--on-dark-3);
+  }
+
+  .breadcrumb--dark span[aria-current] {
+    color: #fff;
+  }
+
+  .breadcrumb--dark a:hover {
+    color: #fff;
+  }
+
+  .breadcrumb--light,
+  .breadcrumb--light a {
+    color: var(--text-3);
+  }
+
+  .breadcrumb--light span[aria-current] {
+    color: var(--navy-700);
+    font-weight: 600;
+  }
+
+  .breadcrumb--light a:hover {
+    color: var(--navy-700);
+  }
+</style>

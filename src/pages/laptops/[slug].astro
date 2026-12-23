@@ -1,0 +1,309 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { site } from '../../data/site';
+import { formatPrice, getModels, type Model } from '../../lib/content';
+
+export function getStaticPaths() {
+  return getModels().map((model) => ({
+    params: { slug: model.slug },
+    props: { model },
+  }));
+}
+
+interface Props {
+  model: Model;
+}
+
+const { model } = Astro.props;
+const others = getModels().filter((item) => item.slug !== model.slug);
+const price = formatPrice(model.monthlyPrice);
+---
+
+<BaseLayout
+  title={`${model.title} Rental | Kochi Laptops`}
+  description={`${model.title} laptops on monthly rent in Kochi and Ernakulam. ${model.shortCpu}, ${model.ram} RAM, ${model.ssd}, Windows 11 preloaded.`}
+>
+  <section class="detail">
+    <div class="wrap">
+      <div class="detail-crumb">
+        <Breadcrumb
+          tone="light"
+          items={[
+            { label: 'Home', href: '/' },
+            { label: 'Laptop Models', href: '/laptops' },
+            { label: model.title },
+          ]}
+        />
+      </div>
+
+      <div class="split detail-split">
+        <div class="gallery up d1">
+          <div class="photo-slot photo-slot--main" data-picture-slot="contain">Main laptop photo</div>
+          <div class="thumbs">
+            {[2, 3, 4, 5].map((n) => (
+              <div class="photo-slot photo-slot--thumb" data-picture-slot="contain">Photo {n}</div>
+            ))}
+          </div>
+        </div>
+
+        <div class="info up d2">
+          <span class="pill">{model.pill}</span>
+          <h1 class="detail-title">{model.title}</h1>
+          <p class="detail-desc">{model.description}</p>
+
+          <div class="price-row">
+            <span class="price-from">from</span>
+            <span class="price-value">{price}</span>
+            <span class="price-unit">/ laptop / month</span>
+          </div>
+
+          <dl class="specs">
+            {
+              model.specs.map((spec) => (
+                <div class="spec-row">
+                  <dt>{spec.k}</dt>
+                  <dd>{spec.v}</dd>
+                </div>
+              ))
+            }
+          </dl>
+
+          <div class="cta-row">
+            <a class="btn btn-go btn-lg" href={`/contact?model=${model.slug}`}>
+              Request a Quote
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </a>
+            <a class="btn btn-navy btn-lg" href={site.whatsappHref}>Ask on WhatsApp</a>
+          </div>
+
+          <p class="fine-print">Minimum 4 laptops, 6 months. Price excludes GST. Final model depends on stock and is confirmed in your quotation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section other">
+    <div class="wrap">
+      <h2 class="other-title rv">Other categories</h2>
+      <div class="g2">
+        {
+          others.map((item) => (
+            <a class="card rv other-card" href={`/laptops/${item.slug}`}>
+              <span class="other-text">
+                <strong class="other-name">{item.title}</strong>
+                <span class="other-spec">
+                  {item.shortCpu} · {item.ram} · {item.ssd} · from {formatPrice(item.monthlyPrice)}/mo
+                </span>
+              </span>
+              <span class="other-arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand topGap={false} />
+</BaseLayout>
+
+<style>
+  .detail {
+    padding: 40px 0 120px;
+    background: #fff;
+  }
+
+  .detail-crumb {
+    margin-bottom: 32px;
+  }
+
+  .detail-split {
+    grid-template-columns: 1.15fr 1fr;
+  }
+
+  .gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .photo-slot {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: #e9eef4;
+    color: var(--text-3);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .photo-slot--main {
+    border-radius: 24px;
+  }
+
+  .photo-slot--thumb {
+    border-radius: 16px;
+    font-size: 13px;
+  }
+
+  .thumbs {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .info {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .pill {
+    align-self: flex-start;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--blue-50);
+    color: var(--blue-dark);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .detail-title {
+    font-size: clamp(36px, 4.5vw, 56px);
+    line-height: 1.05;
+    font-weight: 700;
+  }
+
+  .detail-desc {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--text-2);
+  }
+
+  .price-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .price-from {
+    font-size: 14px;
+    color: var(--text-3);
+  }
+
+  .price-value {
+    font-family: var(--font-display);
+    font-size: 44px;
+    font-weight: 700;
+  }
+
+  .price-unit {
+    font-size: 16px;
+    color: var(--text-3);
+  }
+
+  .specs {
+    margin: 0;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .spec-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+  }
+
+  .spec-row:last-child {
+    border-bottom: 0;
+  }
+
+  .spec-row dt {
+    color: var(--text-3);
+  }
+
+  .spec-row dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .fine-print {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-3);
+  }
+
+  .other {
+    padding-top: 0;
+  }
+
+  .other-title {
+    margin-bottom: 28px;
+    font-size: 28px;
+    font-weight: 700;
+  }
+
+  .other-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 28px;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .other-card:hover {
+    color: var(--text);
+  }
+
+  .other-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .other-name {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  .other-spec {
+    font-size: 15px;
+    color: var(--text-2);
+  }
+
+  .other-arrow {
+    color: var(--blue);
+  }
+
+  @media (max-width: 640px) {
+    .detail {
+      padding-bottom: 72px;
+    }
+
+    .thumbs {
+      gap: 10px;
+    }
+  }
+</style>

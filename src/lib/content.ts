@@ -106,6 +106,122 @@ export function getFaqs(): Faq[] {
   ];
 }
 
+export interface Spec {
+  k: string;
+  v: string;
+}
+
+export interface Model {
+  slug: string;
+  name: string; // card title, e.g. "Entry-level"
+  title: string; // detail heading, e.g. "Entry-level Business"
+  pill: string; // small badge on the detail page
+  tag: string; // small badge on the card
+  cpu: string; // card wording
+  shortCpu: string; // compact wording for lists
+  ram: string;
+  ssd: string;
+  use: string;
+  monthlyPrice: number | null; // null = not yet set, shows [PRICE]
+  description: string;
+  specs: Spec[];
+}
+
+export interface Include {
+  t: string;
+  d: string;
+}
+
+// Shows ₹2,000 style prices, or [PRICE] while unset.
+export function formatPrice(amount: number | null): string {
+  return amount === null ? '[PRICE]' : `₹${amount.toLocaleString('en-IN')}`;
+}
+
+export function getModels(): Model[] {
+  return [
+    {
+      slug: 'entry',
+      name: 'Entry-level',
+      title: 'Entry-level Business',
+      pill: 'Office & admin',
+      tag: 'Office & admin',
+      cpu: 'Core i3 or equal',
+      shortCpu: 'Core i3',
+      ram: '8GB',
+      ssd: '256GB SSD',
+      use: 'Office apps, admin',
+      monthlyPrice: 2000,
+      description: '[DESCRIPTION]',
+      specs: [
+        { k: 'Processor', v: 'Intel Core i3 or equivalent, Gen 8+' },
+        { k: 'Memory', v: '8GB RAM' },
+        { k: 'Storage', v: '256GB SSD' },
+        { k: 'Operating system', v: 'Windows 11 preloaded' },
+        { k: 'Best for', v: 'Office apps, admin' },
+        { k: 'Support', v: 'Engineer visits + on-call help' },
+      ],
+    },
+    {
+      slug: 'professional',
+      name: 'Professional',
+      title: 'Professional Business',
+      pill: 'For SMEs & professional teams',
+      tag: 'Most teams',
+      cpu: 'Core i5 or equal',
+      shortCpu: 'Core i5',
+      ram: '8–16GB',
+      ssd: '256–512GB SSD',
+      use: 'SMEs, pro teams',
+      monthlyPrice: null,
+      description:
+        'A dependable all-rounder for everyday office and professional work. Business-series build, ready to use on delivery.',
+      specs: [
+        { k: 'Processor', v: 'Intel Core i5 or equivalent, Gen 8+' },
+        { k: 'Memory', v: '8GB – 16GB RAM' },
+        { k: 'Storage', v: '256GB – 512GB SSD' },
+        { k: 'Operating system', v: 'Windows 11 preloaded' },
+        { k: 'Best for', v: 'SMEs and professional teams' },
+        { k: 'Support', v: 'Engineer visits + on-call help' },
+      ],
+    },
+    {
+      slug: 'premium',
+      name: 'Premium',
+      title: 'Premium Business',
+      pill: 'Power users',
+      tag: 'Power users',
+      cpu: 'Core i5/i7 or equal',
+      shortCpu: 'Core i5/i7',
+      ram: '16GB',
+      ssd: '512GB SSD',
+      use: 'Developers, managers',
+      monthlyPrice: null,
+      description: '[DESCRIPTION]',
+      specs: [
+        { k: 'Processor', v: 'Intel Core i5/i7 or equivalent, Gen 8+' },
+        { k: 'Memory', v: '16GB RAM' },
+        { k: 'Storage', v: '512GB SSD' },
+        { k: 'Operating system', v: 'Windows 11 preloaded' },
+        { k: 'Best for', v: 'Developers, managers' },
+        { k: 'Support', v: 'Engineer visits + on-call help' },
+      ],
+    },
+  ];
+}
+
+export function getModelBySlug(slug: string): Model | undefined {
+  return getModels().find((model) => model.slug === slug);
+}
+
+export function getIncludes(): Include[] {
+  return [
+    { t: 'Gen 8+ processors', d: '8th Gen or newer Intel Core or equivalent.' },
+    { t: 'Windows 11 preloaded', d: 'Ready to use on delivery, subject to hardware compatibility.' },
+    { t: 'Engineer visits', d: 'Regular health checks at your office, on an agreed schedule.' },
+    { t: 'On-call support', d: 'Experienced hardware engineers to fix issues fast.' },
+  ];
+}
+
 export function getFooterGroups(): LinkGroup[] {
   return [
     {

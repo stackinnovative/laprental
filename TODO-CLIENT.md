@@ -14,6 +14,7 @@ Everything the client must supply before launch. Placeholder text stays visible 
 ## Laptops
 - [ ] Five photos per model (Entry-level, Professional, Premium)
 - [ ] Confirm the spec rows for Entry-level and Premium (derived from the model cards)
+- [ ] Entry-level and Premium descriptions (`[DESCRIPTION]` on their detail pages)
 
 ## Partners and content
 - [ ] Samecart Group logo
