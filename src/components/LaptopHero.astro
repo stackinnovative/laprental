@@ -1,13 +1,13 @@
 ---
-// Laptop hero. Phase 2: static open laptop (final state of the scroll scene).
-// Phase 3 adds the scroll script that drives --o, --t, --s and --z.
+// Laptop hero. The scroll script (src/scripts/laptop-hero.js) drives the stage variables.
+// Without JS, global.css shows the open laptop.
 import { Image } from 'astro:assets';
 import logo from '../assets/logo-on-dark.png';
 import { site } from '../data/site';
 ---
 
-<section id="top" class="lapsec flat" aria-label="Kochi Laptops introduction">
-  <div class="lapstage" style="--o: 1; --t: 0; --s: 1; --z: 1">
+<section id="top" class="lapsec" aria-label="Kochi Laptops introduction">
+  <div class="lapstage">
     <div class="dotgrid" aria-hidden="true"></div>
     <div class="glow glow-blue" aria-hidden="true"></div>
     <div class="glow glow-orange" aria-hidden="true"></div>
@@ -21,6 +21,10 @@ import { site } from '../data/site';
         <span class="hero-accent">Don’t buy<svg class="draw" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C 80 4, 200 4, 296 10" fill="none" stroke="#FF7A1A" stroke-width="5" stroke-linecap="round"></path></svg></span>
         your laptops.
       </h1>
+      <div class="up d3 scrollhint">
+        <span class="wheel-track" aria-hidden="true"><span class="wheel"></span></span>
+        SCROLL TO OPEN
+      </div>
     </div>
 
     <div class="lapwrap" style="position: absolute; left: 50%; z-index: 2; aspect-ratio: 16 / 10; perspective: 2400px; transform: translate(-50%, -50%) translateY(calc((1 - var(--o)) * -34% - var(--z) * var(--zs))) scale(calc(1 + 0.04 * var(--z)))">
@@ -85,22 +89,45 @@ import { site } from '../data/site';
   </div>
 </section>
 
+<script>
+  import '../scripts/laptop-hero.js';
+</script>
+
 <style>
-  .lapsec {
-    position: relative;
-    background: var(--navy-800);
-  }
-
-  .lapstage {
-    position: sticky;
-    top: 0;
-    overflow: hidden;
-    color: #fff;
-    background: var(--navy-800);
-  }
-
   .lapstage :global(.dotgrid) {
     z-index: 0;
+  }
+
+  .scrollhint {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--on-dark-3);
+    opacity: calc(1 - var(--o) * 4);
+  }
+
+  .wheel-track {
+    position: relative;
+    width: 26px;
+    height: 40px;
+    border-radius: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+  }
+
+  .wheel-track .wheel {
+    position: absolute;
+    left: 50%;
+    top: 7px;
+    width: 4px;
+    height: 8px;
+    margin-left: -2px;
+    border-radius: 2px;
+    background: var(--orange);
   }
 
   .glow-blue {
@@ -186,7 +213,6 @@ import { site } from '../data/site';
     padding: 0 24px;
     opacity: var(--z);
     transform: translateY(calc((1 - var(--z)) * 30px));
-    visibility: visible;
   }
 
   .lapcta-wa {

@@ -544,19 +544,49 @@ details[open] .plus {
 
 /* ---------- Laptop scroll hero (BUILD_SPEC section 6) ---------- */
 .lapsec {
-  height: calc(min(100vh, 900px) + 1400px);
+  position: relative;
+  height: calc(min(100vh, 900px) + 1400px); /* scroll distance */
+  background: var(--navy-800);
 }
 
 .lapsec.flat {
   height: auto;
 }
 
+/* Sticky stage. Starts closed; the script sets the real values on load. */
 .lapstage {
+  position: sticky;
+  top: 0;
   height: min(100vh, 900px);
+  overflow: hidden;
+  color: #fff;
+  background: var(--navy-800);
+  --o: 0;
+  --t: 0;
+  --s: 0;
+  --z: 0;
 }
 
 .flat .lapstage {
   position: relative;
+}
+
+/* No JS: open laptop, no scroll scene, CTAs visible. */
+.no-js .lapsec {
+  height: auto;
+}
+
+.no-js .lapstage {
+  position: relative;
+  --o: 1;
+  --t: 0;
+  --s: 1;
+  --z: 1;
+}
+
+/* With JS, CTAs stay hidden (and out of the tab order) until the script shows them. */
+.js .lapcta {
+  visibility: hidden;
 }
 
 .lapwrap {
