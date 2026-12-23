@@ -1,5 +1,6 @@
 // Content access layer. Pages read content only through these functions.
 // Phase 1: they return static data. Later (Sanity CMS), only this file changes.
+import { pricing } from '../data/site';
 
 export interface LinkItem {
   label: string;
@@ -150,7 +151,7 @@ export function getModels(): Model[] {
       ram: '8GB',
       ssd: '256GB SSD',
       use: 'Office apps, admin',
-      monthlyPrice: 2000,
+      monthlyPrice: pricing.monthly.entry,
       description: '[DESCRIPTION]',
       specs: [
         { k: 'Processor', v: 'Intel Core i3 or equivalent, Gen 8+' },
@@ -172,7 +173,7 @@ export function getModels(): Model[] {
       ram: '8–16GB',
       ssd: '256–512GB SSD',
       use: 'SMEs, pro teams',
-      monthlyPrice: null,
+      monthlyPrice: pricing.monthly.professional,
       description:
         'A dependable all-rounder for everyday office and professional work. Business-series build, ready to use on delivery.',
       specs: [
@@ -195,7 +196,7 @@ export function getModels(): Model[] {
       ram: '16GB',
       ssd: '512GB SSD',
       use: 'Developers, managers',
-      monthlyPrice: null,
+      monthlyPrice: pricing.monthly.premium,
       description: '[DESCRIPTION]',
       specs: [
         { k: 'Processor', v: 'Intel Core i5/i7 or equivalent, Gen 8+' },
@@ -219,6 +220,134 @@ export function getIncludes(): Include[] {
     { t: 'Windows 11 preloaded', d: 'Ready to use on delivery, subject to hardware compatibility.' },
     { t: 'Engineer visits', d: 'Regular health checks at your office, on an agreed schedule.' },
     { t: 'On-call support', d: 'Experienced hardware engineers to fix issues fast.' },
+  ];
+}
+
+// ---------- Pricing ----------
+
+export interface TeamExample {
+  label: string;
+  monthly: string;
+  advance: string;
+  total: string;
+}
+
+export interface ExampleRow {
+  label: string;
+  value: string;
+  total?: boolean;
+}
+
+export interface PayTerm {
+  n: string;
+  t: string;
+  d: string;
+}
+
+const entryPrice = pricing.monthly.entry;
+
+// Team totals are multiples of the entry rate, so they update when the price changes.
+function forLaptops(count: number): number | null {
+  return entryPrice === null ? null : entryPrice * count;
+}
+
+export function getPricingBullets(): string[] {
+  return [
+    `Minimum ${pricing.minLaptops} laptops per customer`,
+    `Minimum ${pricing.minMonths}-month rental`,
+    `First ${pricing.advanceMonths} months paid in advance, adjusted against rent`,
+    'Custom quotes for bigger teams',
+  ];
+}
+
+export function getExampleRows(): ExampleRow[] {
+  const four = forLaptops(4);
+  return [
+    { label: 'Monthly rent, 1 laptop', value: formatPrice(entryPrice) },
+    { label: 'Monthly rent, 4 laptops', value: formatPrice(four) },
+    {
+      label: `${pricing.advanceMonths}-month advance, 4 laptops`,
+      value: formatPrice(four === null ? null : four * pricing.advanceMonths),
+    },
+    {
+      label: `${pricing.minMonths}-month total, 4 laptops`,
+      value: formatPrice(four === null ? null : four * pricing.minMonths),
+      total: true,
+    },
+  ];
+}
+
+export function getTeamExamples(): TeamExample[] {
+  return [4, 10, 20].map((count) => {
+    const monthly = forLaptops(count);
+    return {
+      label: `Team of ${count} laptops`,
+      monthly: formatPrice(monthly),
+      advance: formatPrice(monthly === null ? null : monthly * pricing.advanceMonths),
+      total: formatPrice(monthly === null ? null : monthly * pricing.minMonths),
+    };
+  });
+}
+
+export function getPayTerms(): PayTerm[] {
+  return [
+    { n: '01', t: `${pricing.advanceMonths} months in advance`, d: `Rent for the first ${pricing.advanceMonths} months is paid before delivery. It is adjusted against your first ${pricing.advanceMonths} months, not an extra fee.` },
+    { n: '02', t: 'Then monthly in advance', d: `From month ${pricing.advanceMonths + 1}, rent is paid monthly on or before the agreed due date.` },
+    { n: '03', t: 'Refundable security deposit', d: 'May apply, based on model and requirement. The amount is shown in your quotation.' },
+    { n: '04', t: 'GST extra', d: 'Rental rates exclude GST and other applicable taxes.' },
+    { n: '05', t: 'Delivery and installation', d: 'Any delivery, installation or collection charges are listed in your quotation.' },
+  ];
+}
+
+// ---------- Solutions ----------
+
+export interface SolutionDetail {
+  n: string;
+  t: string;
+  d: string;
+  help: string[];
+  fit: string;
+}
+
+export function getSolutionDetails(): SolutionDetail[] {
+  return [
+    { n: '01', t: 'Startups', d: 'New companies that need 4–20 laptops without spending funding on hardware.', help: ['Start with just 4 laptops', 'No big upfront spend', 'Add laptops as you hire'], fit: 'Entry-level or Professional' },
+    { n: '02', t: 'Growing SMEs', d: 'Businesses adding staff or opening a new office.', help: ['Equip new hires quickly', 'One consolidated monthly bill', 'Regular engineer health checks'], fit: 'Professional' },
+    { n: '03', t: 'IT & software companies', d: 'Development teams, digital agencies, BPOs and IT service providers.', help: ['Higher-spec machines for developers', 'On-call hardware engineers', 'Less downtime for your team'], fit: 'Premium or Professional' },
+    { n: '04', t: 'Training institutions', d: 'Computer training centres, colleges and professional training organisations.', help: ['Set up labs without buying', 'Same configuration across a batch', 'Maintenance handled for you'], fit: 'Entry-level' },
+    { n: '05', t: 'Corporate project teams', d: 'Organisations that need laptops for projects, branches or extra staff.', help: ['Laptops for the project period', 'Deployed ready to use', 'Clear terms for renewal'], fit: 'Professional or Premium' },
+  ];
+}
+
+// ---------- About ----------
+
+export interface Usp {
+  n: string;
+  icon: 'calendar' | 'shield' | 'chip' | 'headset';
+  t: string;
+  d: string;
+}
+
+export function getUsps(): Usp[] {
+  return [
+    { n: '01', icon: 'calendar', t: 'Regular engineer visits', d: 'Our engineers visit your office on a fixed schedule to check laptop health and catch problems early.' },
+    { n: '02', icon: 'shield', t: 'Business-series machines', d: 'Business-class laptops from reputed brands, picked for daily professional use.' },
+    { n: '03', icon: 'chip', t: 'Gen 8+ with Windows 11', d: '8th Gen or newer processors with Windows 11 preloaded, so your team works on modern systems.' },
+    { n: '04', icon: 'headset', t: 'Engineers on call', d: 'Experienced hardware engineers on call to fix issues fast and cut downtime.' },
+  ];
+}
+
+export interface AboutPoint {
+  label: string;
+  text: string;
+  dark?: boolean;
+}
+
+export function getAboutPoints(): AboutPoint[] {
+  return [
+    { label: 'OUR GOAL', text: 'Make professional computing affordable and easy for startups, SMEs and growing organisations.', dark: true },
+    { label: 'WHAT WE DO', text: 'Rent business-series laptops monthly, deliver them ready to use, and support them on-site and on call.' },
+    { label: 'WHERE WE WORK', text: 'Kochi and Ernakulam today, expanding across Kerala.' },
   ];
 }
 

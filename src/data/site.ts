@@ -22,4 +22,22 @@ export const site = {
 
   // Email: placeholder until the client confirms the real address.
   email: '[EMAIL ADDRESS]',
-} as const;
+};
+
+// Prices and rental terms. Prices live only in this file (CLAUDE.md).
+// null = not yet set by the client; shows [PRICE] on the site.
+export const pricing: {
+  minLaptops: number;
+  minMonths: number;
+  advanceMonths: number;
+  monthly: { entry: number | null; professional: number | null; premium: number | null };
+} = {
+  minLaptops: 4,
+  minMonths: 6,
+  advanceMonths: 3,
+  monthly: {
+    entry: 2000,
+    professional: null,
+    premium: null,
+  },
+};

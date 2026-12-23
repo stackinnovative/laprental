@@ -1,0 +1,363 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { pricing } from '../data/site';
+import {
+  formatPrice,
+  getExampleRows,
+  getPayTerms,
+  getPricingBullets,
+  getTeamExamples,
+} from '../lib/content';
+
+const entry = formatPrice(pricing.monthly.entry);
+const exampleRows = getExampleRows();
+const teams = getTeamExamples();
+const payTerms = getPayTerms();
+---
+
+<BaseLayout
+  title={`Laptop Rental Pricing from ${entry}/month | Kochi Laptops`}
+  description={`Business laptops from ${entry} per laptop per month. Minimum ${pricing.minLaptops} laptops for ${pricing.minMonths} months. GST extra. Clear terms, no surprises.`}
+>
+  <section class="pricing-hero">
+    <div class="dotgrid" aria-hidden="true"></div>
+    <div class="wrap split pricing-hero-inner">
+      <div class="hero-main rv">
+        <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Rental Pricing' }]} tone="dark" />
+        <p class="eyebrow eyebrow--orange">Simple pricing</p>
+        <h1 class="hero-title">Clear terms. No surprises.</h1>
+        <div class="price-big">
+          <span class="price-num">{entry}</span>
+          <span class="price-unit">per laptop / month</span>
+        </div>
+        <ul class="bullets">
+          {getPricingBullets().map((item) => (
+            <li><span aria-hidden="true">●</span>{item}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="example rv">
+        <h2 class="example-title">Example: a team of {pricing.minLaptops}</h2>
+        <dl class="example-rows">
+          {
+            exampleRows.map((row) => (
+              <div class:list={['example-row', { 'example-row--total': row.total }]}>
+                <dt>{row.label}</dt>
+                <dd class="disp">{row.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p class="example-note">Illustrative only. GST, security deposit and delivery charges are extra and shown in your quotation.</p>
+        <a class="btn btn-go" href="/contact">Get my exact price</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head rv">
+        <p class="eyebrow">Examples by team size</p>
+        <h2 class="h2">What your monthly rent could look like.</h2>
+        <p class="lead">At the entry rate of {entry} per laptop per month. Your quote depends on the models and quantity you choose.</p>
+      </div>
+      <div class="g3">
+        {
+          teams.map((team) => (
+            <div class="card rv team">
+              <span class="team-label">{team.label}</span>
+              <div class="team-monthly disp">{team.monthly}<span>/month</span></div>
+              <div class="team-row team-row--top">
+                <span>{pricing.advanceMonths}-month advance</span>
+                <strong>{team.advance}</strong>
+              </div>
+              <div class="team-row">
+                <span>{pricing.minMonths}-month total</span>
+                <strong>{team.total}</strong>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+      <p class="fine rv">All figures exclude GST, security deposit and delivery charges.</p>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap split">
+      <div class="rv section-head section-head--left">
+        <p class="eyebrow">Payment terms</p>
+        <h2 class="h2">How billing works.</h2>
+        <p class="lead">Simple rules, written into your rental agreement before delivery.</p>
+      </div>
+      <ol class="terms">
+        {
+          payTerms.map((term) => (
+            <li class="term rv">
+              <span class="term-n disp">{term.n}</span>
+              <div class="term-body">
+                <strong>{term.t}</strong>
+                <span>{term.d}</span>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand topGap={true} />
+</BaseLayout>
+
+<style>
+  .pricing-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 72px 0 120px;
+    background: var(--navy-800);
+    color: #fff;
+  }
+
+  .pricing-hero .dotgrid {
+    opacity: 0.6;
+  }
+
+  .pricing-hero-inner {
+    position: relative;
+    align-items: center;
+  }
+
+  .hero-main {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .hero-title {
+    font-size: clamp(38px, 5vw, 64px);
+    line-height: 1.04;
+    font-weight: 700;
+  }
+
+  .price-big {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .price-num {
+    font-family: var(--font-display);
+    font-size: clamp(64px, 9vw, 112px);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--orange);
+  }
+
+  .price-unit {
+    font-size: 18px;
+    color: var(--on-dark-2);
+  }
+
+  .bullets {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 16px;
+    color: var(--on-dark);
+  }
+
+  .bullets li {
+    display: flex;
+    gap: 12px;
+  }
+
+  .bullets span {
+    color: var(--orange);
+  }
+
+  .example {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 36px;
+    border-radius: var(--radius-panel);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .example-title {
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .example-rows {
+    margin: 0;
+  }
+
+  .example-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .example-row:last-child {
+    border-bottom: 0;
+  }
+
+  .example-row dt {
+    color: var(--on-dark-2);
+  }
+
+  .example-row dd {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .example-row--total dt {
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .example-row--total dd {
+    font-size: 24px;
+    color: var(--orange);
+  }
+
+  .example-note {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--on-dark-3);
+  }
+
+  .example .btn {
+    align-self: flex-start;
+  }
+
+  .section-head {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 720px;
+    margin-bottom: 52px;
+  }
+
+  .section-head--left {
+    max-width: none;
+    margin-bottom: 0;
+  }
+
+  .team {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 32px;
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+  }
+
+  .team-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--orange-text);
+  }
+
+  .team-monthly {
+    font-family: var(--font-display);
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .team-monthly span {
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-3);
+  }
+
+  .team-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 15px;
+    color: var(--text-2);
+  }
+
+  .team-row--top {
+    padding-top: 14px;
+    border-top: 1px dashed #cbd5e1;
+  }
+
+  .team-row strong {
+    color: var(--navy-700);
+  }
+
+  .fine {
+    margin-top: 24px;
+    font-size: 14px;
+    color: var(--text-3);
+  }
+
+  .terms {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .term {
+    display: flex;
+    gap: 18px;
+    padding: 22px 24px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    background: #fff;
+  }
+
+  .term-n {
+    flex: none;
+    width: 28px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--blue);
+  }
+
+  .term-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .term-body strong {
+    font-size: 17px;
+  }
+
+  .term-body span {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-2);
+  }
+
+  @media (max-width: 640px) {
+    .pricing-hero {
+      padding: 48px 0 72px;
+    }
+
+    .example {
+      padding: 28px;
+    }
+  }
+</style>

@@ -1,5 +1,6 @@
 ---
-import { site } from '../data/site';
+import { pricing, site } from '../data/site';
+import { formatPrice } from '../lib/content';
 
 interface Props {
   // Design has a 120px white gap above the band on some pages, and none on others.
@@ -15,7 +16,7 @@ const { topGap = true } = Astro.props;
       <div class="glow cta-glow" aria-hidden="true"></div>
       <div class="cta-text">
         <h2 class="cta-title">Ready to equip your team?</h2>
-        <p>Business laptops from ₹2,000 a month. Minimum 4 laptops, 6 months.</p>
+        <p>Business laptops from {formatPrice(pricing.monthly.entry)} a month. Minimum {pricing.minLaptops} laptops, {pricing.minMonths} months.</p>
       </div>
       <div class="cta-actions">
         <a class="btn btn-go btn-lg" href="/contact">

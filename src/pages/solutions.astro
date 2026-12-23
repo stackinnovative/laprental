@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Marquee from '../components/Marquee.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { getMarqueeItems, getSolutionDetails } from '../lib/content';
+
+const details = getSolutionDetails();
+---
+
+<BaseLayout
+  title="Business Laptop Solutions for Startups, SMEs and IT Teams | Kochi Laptops"
+  description="Laptop rental setups for startups, growing SMEs, IT and software teams, training institutions and corporate project teams in Kochi and Ernakulam."
+>
+  <PageHero
+    breadcrumb={[{ label: 'Home', href: '/' }, { label: 'Business Solutions' }]}
+    eyebrow="Business solutions"
+    title="The right laptops for how your team works."
+    sub="Startups, SMEs, IT companies, training centres and project teams each need something different. Here’s how we set each one up."
+  />
+
+  <Marquee items={getMarqueeItems()} />
+
+  <section class="section">
+    <div class="wrap solutions">
+      {
+        details.map((item) => (
+          <article class="card rv solution">
+            <div class="solution-main">
+              <span class="solution-n">{item.n}</span>
+              <h2 class="solution-title">{item.t}</h2>
+              <p class="solution-desc">{item.d}</p>
+            </div>
+            <div class="solution-side">
+              <span class="side-label">HOW WE HELP</span>
+              <ul class="help-list">
+                {item.help.map((line) => (
+                  <li><span aria-hidden="true">✓</span>{line}</li>
+                ))}
+              </ul>
+              <div class="fit">Suggested: <strong>{item.fit}</strong></div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <CtaBand topGap={false} />
+</BaseLayout>
+
+<style>
+  .solutions {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .solution {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+    padding: clamp(28px, 4vw, 48px);
+    border-radius: var(--radius-panel);
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+  }
+
+  .solution-main {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .solution-n {
+    font-family: var(--font-display);
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--blue);
+  }
+
+  .solution-title {
+    font-size: 30px;
+    line-height: 1.15;
+    font-weight: 700;
+  }
+
+  .solution-desc {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-2);
+  }
+
+  .solution-side {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: #fff;
+  }
+
+  .side-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--text-3);
+  }
+
+  .help-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 15px;
+    color: #3b4c60;
+  }
+
+  .help-list li {
+    display: flex;
+    gap: 10px;
+  }
+
+  .help-list span {
+    color: var(--orange-text);
+    font-weight: 700;
+  }
+
+  .fit {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px dashed #cbd5e1;
+    font-size: 14px;
+    color: var(--text-2);
+  }
+
+  .fit strong {
+    color: var(--navy-700);
+  }
+</style>

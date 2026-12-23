@@ -1,0 +1,274 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { getAboutPoints, getUsps } from '../lib/content';
+
+const points = getAboutPoints();
+const usps = getUsps();
+---
+
+<BaseLayout
+  title="About Kochi Laptops | Samecart Group and NVIG"
+  description="Kochi Laptops is a Samecart Group initiative in association with NVIG IT Solutions. Business laptop rentals with engineer visits and on-call support in Kochi and Ernakulam."
+>
+  <PageHero
+    breadcrumb={[{ label: 'Home', href: '/' }, { label: 'About Us' }]}
+    eyebrow="About us"
+    title="A Samecart Group initiative, powered by NVIG."
+    sub="KochiLaptop.com helps businesses cut upfront IT spend, keep costs predictable and focus on growth."
+  />
+
+  <!-- Partnership -->
+  <section class="section">
+    <div class="wrap split partnership">
+      <div class="rv partner-copy">
+        <p class="eyebrow">Our partnership</p>
+        <h2 class="h2">Local business. Strong technology partner.</h2>
+        <p class="partner-text">KochiLaptop.com makes business computing affordable for startups, SMEs and growing teams. Samecart Group runs the business from Kochi. NVIG IT Solutions, Bengaluru, brings the hardware and technical know-how.</p>
+      </div>
+
+      <div class="rv partner-cards">
+        <div class="card partner-card">
+          <div class="photo-slot logo-slot" data-picture-slot="contain">Logo</div>
+          <div>
+            <p class="partner-label">BUSINESS OPERATOR</p>
+            <p class="partner-name">Samecart Group</p>
+            <p class="partner-place">Kochi, Kerala</p>
+          </div>
+        </div>
+        <div class="partner-plus" aria-hidden="true"><Icon name="plus" size={24} /></div>
+        <div class="card partner-card">
+          <div class="photo-slot logo-slot" data-picture-slot="contain">Logo</div>
+          <div>
+            <p class="partner-label">TECHNOLOGY PARTNER</p>
+            <p class="partner-name">NVIG IT Solutions Pvt. Ltd.</p>
+            <p class="partner-place">Bengaluru, Karnataka</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Goal, what we do, where we work -->
+  <section class="section points-section">
+    <div class="wrap g3">
+      {
+        points.map((point) => (
+          <div class:list={['card rv point', { 'point--dark': point.dark }]}>
+            <span class="point-label">{point.label}</span>
+            <p class="point-text">{point.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Why KochiLaptop -->
+  <section class="section section--soft">
+    <div class="wrap">
+      <div class="section-head rv">
+        <p class="eyebrow">Why KochiLaptop</p>
+        <h2 class="h2">Not just laptops. Laptops that keep working.</h2>
+        <p class="lead">Every rental comes with people who look after it. That’s the difference between renting from us and buying a box online.</p>
+      </div>
+      <div class="g4">
+        {
+          usps.map((usp) => (
+            <article class="card rv usp">
+              <div class="usp-top">
+                <span class="usp-icon">
+                  <Icon name={usp.icon} size={24} />
+                </span>
+                <span class="usp-n disp">{usp.n}</span>
+              </div>
+              <h3 class="usp-title">{usp.t}</h3>
+              <p class="usp-desc">{usp.d}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand topGap={true} />
+</BaseLayout>
+
+<style>
+  .split.partnership {
+    align-items: center;
+  }
+
+  .partner-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .partner-text {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--text-2);
+  }
+
+  .partner-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .partner-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 26px;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+  }
+
+  .logo-slot {
+    flex: none;
+    width: 88px;
+    height: 88px;
+    border-radius: 18px;
+    font-size: 12px;
+  }
+
+  .photo-slot {
+    display: grid;
+    place-items: center;
+    background: #e9eef4;
+    color: var(--text-3);
+    font-weight: 600;
+  }
+
+  .partner-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--text-3);
+  }
+
+  .partner-name {
+    margin-top: 4px;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  .partner-place {
+    font-size: 14px;
+    color: var(--text-2);
+  }
+
+  .partner-plus {
+    display: flex;
+    justify-content: center;
+    color: var(--blue);
+  }
+
+  /* Goal cards sit directly under the partnership block, with no top padding. */
+  .points-section {
+    padding-top: 0;
+  }
+
+  .point {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 32px;
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+  }
+
+  .point--dark {
+    border-color: var(--navy-700);
+    background: var(--navy-700);
+    color: #fff;
+  }
+
+  .point-label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--blue);
+  }
+
+  .point--dark .point-label {
+    color: var(--orange);
+  }
+
+  .point-text {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #3b4c60;
+  }
+
+  .point--dark .point-text {
+    color: #fff;
+  }
+
+  .section-head {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 720px;
+    margin-bottom: 56px;
+  }
+
+  .usp {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 280px;
+    padding: 30px 26px;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--border);
+    background: #fff;
+  }
+
+  .usp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .usp-icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: var(--navy-700);
+    color: var(--orange);
+  }
+
+  .usp-n {
+    font-size: 40px;
+    font-weight: 700;
+    /* #5B6B7D keeps 4.5:1 on white; the earlier #6B7A8C did not. */
+    color: var(--text-3);
+  }
+
+  .usp-title {
+    font-size: 21px;
+    line-height: 1.25;
+    font-weight: 700;
+  }
+
+  .usp-desc {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-2);
+  }
+
+  @media (max-width: 640px) {
+    .logo-slot {
+      width: 72px;
+      height: 72px;
+    }
+  }
+</style>
