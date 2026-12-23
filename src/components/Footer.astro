@@ -62,9 +62,18 @@ const groups = getFooterGroups();
     max-width: 340px;
   }
 
+  /* align-self keeps the logo at its natural width. A flex column would otherwise stretch it. */
   .footer-brand :global(img) {
+    align-self: flex-start;
     height: 60px;
     width: auto;
+    max-width: 100%;
+  }
+
+  @media (max-width: 640px) {
+    .footer-brand :global(img) {
+      height: 44px;
+    }
   }
 
   .footer-brand p {

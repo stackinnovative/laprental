@@ -1,0 +1,253 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Icon from '../components/Icon.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title="Request a Quote | Kochi Laptops"
+  description="Request a custom laptop rental quote for your team in Kochi and Ernakulam. Minimum 4 laptops for 6 months."
+>
+  <section id="quote" class="quote-hero">
+    <div class="glow quote-glow" aria-hidden="true"></div>
+    <div class="wrap split quote-hero-inner">
+      <div class="quote-intro rv">
+        <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Contact & Quote' }]} tone="dark" />
+        <p class="eyebrow eyebrow--orange">Request a quote</p>
+        <h1 class="quote-title">Tell us what you need. Get a quote fast.</h1>
+        <p class="quote-lead">Share your team size and timeline. We’ll send a custom rental proposal.</p>
+
+        <ul class="contact-lines">
+          <li>
+            <a class="contact-line" href={site.phoneHref}>
+              <span class="contact-icon"><Icon name="phone" size={18} /></span>
+              {site.phoneDisplay}
+            </a>
+          </li>
+          <li>
+            <a class="contact-line" href={`mailto:${site.email}`}>
+              <span class="contact-icon"><Icon name="mail" size={18} /></span>
+              {site.email}
+            </a>
+          </li>
+          <li>
+            <span class="contact-line">
+              <span class="contact-icon"><Icon name="pin" size={18} /></span>
+              Serving {site.serviceArea}
+            </span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="rv">
+        <QuoteForm />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="area-head rv">
+        <p class="eyebrow">Service area</p>
+        <h2 class="h2">Serving Kochi &amp; Ernakulam.</h2>
+        <p class="lead">Expanding across Kerala. Outside Kochi? Ask us anyway.</p>
+      </div>
+
+      <div class="split area-grid">
+        <div class="rv map-slot" data-picture-slot="">Google Map – service area</div>
+
+        <div class="area-cards">
+          <a class="card rv area-card" href={site.whatsappHref}>
+            <span class="area-icon area-icon--orange"><Icon name="whatsapp" size={22} /></span>
+            <span class="area-text">
+              <strong>WhatsApp</strong>
+              <span>Fastest reply · {site.whatsappDisplay}</span>
+            </span>
+          </a>
+          <a class="card rv area-card" href={site.phoneHref}>
+            <span class="area-icon"><Icon name="phone" size={22} /></span>
+            <span class="area-text">
+              <strong>Call us</strong>
+              <span>{site.phoneDisplay}</span>
+            </span>
+          </a>
+          <a class="card rv area-card" href={`mailto:${site.email}`}>
+            <span class="area-icon"><Icon name="mail" size={22} /></span>
+            <span class="area-text">
+              <strong>Email</strong>
+              <span>{site.email}</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .quote-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 72px 0 120px;
+    background: var(--navy-800);
+    color: #fff;
+  }
+
+  .quote-glow {
+    width: 500px;
+    height: 500px;
+    background: var(--blue);
+    bottom: -220px;
+    right: -160px;
+    opacity: 0.4;
+  }
+
+  .quote-hero-inner {
+    position: relative;
+    align-items: center;
+  }
+
+  .quote-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .quote-title {
+    font-size: clamp(36px, 4.8vw, 60px);
+    line-height: 1.05;
+    font-weight: 700;
+  }
+
+  .quote-lead {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--on-dark-2);
+  }
+
+  .contact-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .contact-line {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 44px;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  a.contact-line:hover {
+    color: var(--orange);
+  }
+
+  .contact-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--orange);
+  }
+
+  .area-head {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 720px;
+    margin-bottom: 52px;
+  }
+
+  .area-grid {
+    grid-template-columns: 1.4fr 1fr;
+    align-items: stretch;
+  }
+
+  .map-slot {
+    display: grid;
+    place-items: center;
+    min-height: 380px;
+    border-radius: var(--radius-panel);
+    background: #e9eef4;
+    color: var(--text-3);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .area-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .area-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 24px;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .area-card:hover {
+    color: var(--text);
+  }
+
+  .area-icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    flex: none;
+    border-radius: 16px;
+    background: var(--navy-700);
+    color: var(--orange);
+  }
+
+  .area-icon--orange {
+    background: var(--orange);
+    color: var(--navy-800);
+  }
+
+  .area-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .area-text strong {
+    font-size: 18px;
+  }
+
+  .area-text span:last-child {
+    font-size: 15px;
+    color: var(--text-2);
+  }
+
+  @media (max-width: 1024px) {
+    .area-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .quote-hero {
+      padding: 48px 0 72px;
+    }
+  }
+</style>

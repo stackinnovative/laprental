@@ -351,6 +351,31 @@ export function getAboutPoints(): AboutPoint[] {
   ];
 }
 
+// ---------- Contact form options ----------
+
+export interface Option {
+  value: string;
+  label: string;
+}
+
+export function getQuoteConfigurations(): Option[] {
+  return [
+    { value: 'not-sure', label: 'Not sure yet' },
+    { value: 'entry', label: 'Entry-level Business' },
+    { value: 'professional', label: 'Professional Business' },
+    { value: 'premium', label: 'Premium Business' },
+  ];
+}
+
+export function getQuoteDurations(): Option[] {
+  return [
+    { value: '6', label: '6 months' },
+    { value: '12', label: '12 months' },
+    { value: '18', label: '18 months' },
+    { value: '24', label: '24 months or more' },
+  ];
+}
+
 export function getFooterGroups(): LinkGroup[] {
   return [
     {

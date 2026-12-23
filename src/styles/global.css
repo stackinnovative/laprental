@@ -82,6 +82,11 @@ p {
   outline-offset: 3px;
 }
 
+/* Keep the hidden attribute working even where a class sets display. */
+[hidden] {
+  display: none !important;
+}
+
 /* ---------- Layout helpers ---------- */
 .wrap {
   max-width: var(--container);

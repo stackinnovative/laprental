@@ -1,0 +1,277 @@
+---
+import { pricing, site } from '../data/site';
+import Icon from './Icon.astro';
+import { getQuoteConfigurations, getQuoteDurations } from '../lib/content';
+
+const configurations = getQuoteConfigurations();
+const durations = getQuoteDurations();
+---
+
+<div class="quote-panel" data-quote-panel>
+  <!-- Without JavaScript the form can't send, so point to direct contact instead. -->
+  <div class="no-js-note">
+    <p>This form needs JavaScript. You can still reach us directly:</p>
+    <div class="no-js-links">
+      <a class="btn btn-go btn-sm" href={site.whatsappHref}>WhatsApp us</a>
+      <a class="btn btn-ghost btn-sm" href={site.phoneHref}>Call us</a>
+    </div>
+  </div>
+
+  <form
+    class="quote-form"
+    data-quote-form
+    data-whatsapp={site.whatsappHref}
+    data-min-laptops={pricing.minLaptops}
+    novalidate
+  >
+    <p class="required-note"><span class="req" aria-hidden="true">*</span> Required</p>
+
+    <div class="formgrid">
+      <div class="field">
+        <label for="q-company">Company name <span class="req" aria-hidden="true">*</span></label>
+        <input id="q-company" name="company" type="text" autocomplete="organization" placeholder="Acme Technologies" required aria-describedby="q-company-error" />
+        <p class="field-error" id="q-company-error" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="q-name">Contact person <span class="req" aria-hidden="true">*</span></label>
+        <input id="q-name" name="name" type="text" autocomplete="name" placeholder="Your name" required aria-describedby="q-name-error" />
+        <p class="field-error" id="q-name-error" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="q-phone">Mobile number <span class="req" aria-hidden="true">*</span></label>
+        <input id="q-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91" required aria-describedby="q-phone-error" />
+        <p class="field-error" id="q-phone-error" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="q-email">Email <span class="req" aria-hidden="true">*</span></label>
+        <input id="q-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required aria-describedby="q-email-error" />
+        <p class="field-error" id="q-email-error" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="q-location">Business location <span class="req" aria-hidden="true">*</span></label>
+        <input id="q-location" name="location" type="text" autocomplete="street-address" placeholder="Kakkanad, Kochi" required aria-describedby="q-location-error" />
+        <p class="field-error" id="q-location-error" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="q-laptops">Number of laptops <span class="req" aria-hidden="true">*</span></label>
+        <input id="q-laptops" name="laptops" type="number" inputmode="numeric" min={pricing.minLaptops} step="1" placeholder={`Minimum ${pricing.minLaptops}`} required aria-describedby="q-laptops-error" />
+        <p class="field-error" id="q-laptops-error" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="q-configuration">Configuration</label>
+        <select id="q-configuration" name="configuration">
+          {configurations.map((option) => (
+            <option value={option.value} selected={option.value === 'not-sure'}>{option.label}</option>
+          ))}
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="q-duration">Rental duration</label>
+        <select id="q-duration" name="duration">
+          {durations.map((option) => (
+            <option value={option.value} selected={option.value === '6'}>{option.label}</option>
+          ))}
+        </select>
+      </div>
+
+      <div class="field field--wide">
+        <label for="q-deployment">Expected deployment date</label>
+        <input id="q-deployment" name="deployment" type="date" />
+      </div>
+
+      <div class="field field--wide">
+        <label for="q-notes">Anything else?</label>
+        <textarea id="q-notes" name="notes" rows="3" placeholder="Software, delivery timing, other needs"></textarea>
+      </div>
+    </div>
+
+    <!-- Honeypot: hidden from people, often filled by bots. Must stay empty. -->
+    <div class="visually-hidden" aria-hidden="true">
+      <label>Website <input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
+    </div>
+
+    <div class="form-status" data-status role="alert" hidden>
+      <p data-status-text></p>
+      <a href={site.whatsappHref}>Message us on WhatsApp</a>
+    </div>
+
+    <button class="btn btn-go btn-lg submit" type="submit">Send my request</button>
+    <p class="form-fine">Your request goes to our team by email.</p>
+  </form>
+
+  <div class="quote-success" data-success hidden>
+    <span class="success-icon" aria-hidden="true"><Icon name="check" size={28} /></span>
+    <h2 class="success-title" data-success-heading tabindex="-1">Thanks! We got your request.</h2>
+    <p class="success-text">Our team will call you soon with your quotation.</p>
+    <a class="btn btn-go btn-lg" data-whatsapp-link href={site.whatsappHref}>Also send on WhatsApp</a>
+  </div>
+</div>
+
+<script>
+  import '../scripts/quote-form.js';
+</script>
+
+<style>
+  .quote-panel {
+    padding: 34px;
+    border-radius: var(--radius-panel);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  :global(html.js) .no-js-note {
+    display: none;
+  }
+
+  :global(html.no-js) .quote-form,
+  :global(html.no-js) .quote-success {
+    display: none;
+  }
+
+  .no-js-note {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    color: var(--on-dark-2);
+  }
+
+  .no-js-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .quote-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .required-note {
+    font-size: 13px;
+    color: var(--on-dark-3);
+  }
+
+  .req {
+    color: var(--orange);
+  }
+
+  .formgrid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .field--wide {
+    grid-column: 1 / -1;
+  }
+
+  .field-error {
+    font-size: 13px;
+    font-weight: 600;
+    color: #fda29b;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #8fa3b8;
+    opacity: 1;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  select option {
+    background: #0f2238;
+    color: #fff;
+  }
+
+  .form-status {
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(253, 162, 155, 0.5);
+    background: rgba(180, 35, 24, 0.2);
+    color: #fff;
+    font-size: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .form-status a {
+    color: var(--orange);
+    font-weight: 600;
+  }
+
+  .submit {
+    margin-top: 4px;
+    align-self: flex-start;
+  }
+
+  .submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+
+  .form-fine {
+    font-size: 12px;
+    text-align: center;
+    color: var(--on-dark-3);
+  }
+
+  .quote-success {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 40px 10px;
+    text-align: center;
+  }
+
+  .success-icon {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--orange);
+    color: var(--navy-800);
+  }
+
+  .success-title {
+    font-size: 26px;
+    font-weight: 700;
+  }
+
+  .success-title:focus {
+    outline: none;
+  }
+
+  .success-text {
+    color: var(--on-dark-2);
+  }
+
+  @media (max-width: 640px) {
+    .quote-panel {
+      padding: 24px;
+    }
+
+    .formgrid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
