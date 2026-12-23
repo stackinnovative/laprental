@@ -1,16 +1,474 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import LaptopHero from '../components/LaptopHero.astro';
+import Marquee from '../components/Marquee.astro';
+import CtaBand from '../components/CtaBand.astro';
+import {
+  getBuyingDrawbacks,
+  getFaqs,
+  getMarqueeItems,
+  getQuotePlaceholders,
+  getRentingBenefits,
+  getSolutions,
+  getSteps,
+} from '../lib/content';
+
+const steps = getSteps();
+const solutions = getSolutions();
+const quotes = getQuotePlaceholders();
+const faqs = getFaqs();
 ---
 
 <BaseLayout
-  title="Kochi Laptops"
-  description="Business laptop rentals in Kochi and Ernakulam."
+  title="Business Laptop Rentals in Kochi | Kochi Laptops"
+  description="Business laptops on monthly rent in Kochi and Ernakulam. Minimum 4 laptops for 6 months, with engineer visits and on-call support."
 >
-  <section class="section">
+  <LaptopHero />
+  <Marquee items={getMarqueeItems()} />
+
+  <!-- Why rent -->
+  <section class="section" aria-labelledby="why-title">
     <div class="wrap">
-      <p class="eyebrow">Phase 1</p>
-      <h1 class="h2">Setup complete</h1>
-      <p class="lead">The home page is built in phase 2.</p>
+      <div class="section-head rv">
+        <p class="eyebrow">Why rent?</p>
+        <h2 id="why-title" class="h2">Why rent instead of buying?</h2>
+        <p class="lead">Buying laptops for a growing team ties up cash you need elsewhere. Renting turns it into a small, fixed monthly cost.</p>
+      </div>
+
+      <div class="g2 why-grid">
+        <div class="why-card why-buy rv">
+          <p class="eyebrow eyebrow--muted">Buying</p>
+          <h3 class="why-title why-title--muted">Big cheque today. Your problem tomorrow.</h3>
+          <ul class="check-list">
+            {getBuyingDrawbacks().map((item) => (
+              <li><span class="mark mark--no" aria-hidden="true">✕</span>{item}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="why-card why-rent rv">
+          <div class="glow why-glow" aria-hidden="true"></div>
+          <p class="eyebrow eyebrow--orange">Renting with us</p>
+          <h3 class="why-title">Small monthly rent. We handle the rest.</h3>
+          <ul class="check-list check-list--light">
+            {getRentingBenefits().map((item) => (
+              <li><span class="mark mark--yes" aria-hidden="true">✓</span>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
+
+  <!-- How it works -->
+  <section id="how" class="section section--soft" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head section-head--narrow rv">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-title" class="h2">From enquiry to working desks in 5 steps.</h2>
+      </div>
+
+      <div class="steps-wrap">
+        <div class="steps-line dash" aria-hidden="true"></div>
+        <ol class="g5 steps">
+          {steps.map((step) => (
+            <li class="step rv">
+              <span class="step-num">{step.n}</span>
+              <h3 class="step-title">{step.t}</h3>
+              <p class="step-desc">{step.d}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Industries -->
+  <section class="section" aria-labelledby="industries-title">
+    <div class="wrap">
+      <div class="section-head section-head--wide rv">
+        <p class="eyebrow">Industries we serve</p>
+        <h2 id="industries-title" class="h2">Built for teams that move fast.</h2>
+      </div>
+
+      <div class="g3 industries">
+        {solutions.map((item) => (
+          <article class="card rv industry">
+            <span class="industry-k">{item.k}</span>
+            <h3 class="industry-title">{item.t}</h3>
+            <p class="industry-desc">{item.d}</p>
+          </article>
+        ))}
+        <a class="card rv industry-all" href="/solutions">
+          <h3 class="industry-title">See all business solutions</h3>
+          <span class="industry-link">
+            Explore solutions
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials (placeholders until the client supplies real quotes) -->
+  <section class="section" aria-labelledby="quotes-title">
+    <div class="wrap">
+      <div class="section-head section-head--wide rv">
+        <p class="eyebrow">What clients say</p>
+        <h2 id="quotes-title" class="h2">Trusted by teams in Kochi.</h2>
+      </div>
+
+      <div class="g3 quotes">
+        {quotes.map((quote) => (
+          <figure class="card rv quote">
+            <svg width="32" height="24" viewBox="0 0 32 24" aria-hidden="true"><path d="M0 24V14C0 6 4 1 12 0v5c-4 1-6 4-6 8h6v11zm18 0V14c0-8 4-13 12-14v5c-4 1-6 4-6 8h6v11z" fill="#FF7A1A"></path></svg>
+            <blockquote class="quote-text">{quote.text}</blockquote>
+            <figcaption class="quote-by"><strong>{quote.name}</strong> · {quote.company}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--soft" aria-labelledby="faq-title">
+    <div class="wrap split">
+      <div class="faq-intro rv">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title" class="h2 faq-title">Questions businesses ask us.</h2>
+        <p class="lead lead--small">Can’t find your answer? Message us on WhatsApp and we’ll reply.</p>
+        <a class="btn btn-navy faq-cta" href="/pricing">See full pricing</a>
+      </div>
+
+      <div class="faq-list">
+        {faqs.map((faq) => (
+          <details class="faq-item rv">
+            <summary class="faq-q">
+              {faq.q}
+              <span class="plus" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+              </span>
+            </summary>
+            <p class="faq-a">{faq.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand topGap={true} />
 </BaseLayout>
+
+<style>
+  .section-head {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 52px;
+  }
+
+  .section-head--narrow {
+    max-width: 640px;
+    margin-bottom: 64px;
+  }
+
+  .section-head--wide {
+    max-width: 720px;
+  }
+
+  .eyebrow--muted {
+    color: var(--text-3);
+  }
+
+  /* Why rent */
+  .why-grid {
+    gap: 20px;
+  }
+
+  .why-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 44px 40px;
+    border-radius: var(--radius-panel);
+  }
+
+  .why-buy {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+  }
+
+  .why-rent {
+    background: var(--navy-700);
+    color: #fff;
+  }
+
+  .why-glow {
+    width: 300px;
+    height: 300px;
+    background: var(--blue);
+    top: -120px;
+    right: -100px;
+    opacity: 0.45;
+  }
+
+  .why-card > :not(.glow) {
+    position: relative;
+  }
+
+  .why-title {
+    font-size: 30px;
+    line-height: 1.15;
+    font-weight: 700;
+  }
+
+  .why-title--muted {
+    color: #3b4c60;
+  }
+
+  .check-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 16px;
+    color: var(--text-2);
+  }
+
+  .check-list li {
+    display: flex;
+    gap: 12px;
+  }
+
+  .check-list--light {
+    color: var(--on-dark);
+  }
+
+  .mark {
+    font-weight: 700;
+  }
+
+  .mark--no {
+    color: #b42318;
+  }
+
+  .mark--yes {
+    color: var(--orange);
+  }
+
+  /* How it works */
+  .steps-wrap {
+    position: relative;
+  }
+
+  .steps-line {
+    position: absolute;
+    top: 31px;
+    left: 32px;
+    right: calc((100% - 80px) / 5 - 32px);
+    height: 2px;
+  }
+
+  .steps {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .step {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .step-num {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 20px;
+    background: var(--navy-700);
+    color: var(--orange);
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    box-shadow: 0 0 0 8px var(--bg-soft);
+  }
+
+  .step-title {
+    font-size: 19px;
+    font-weight: 700;
+  }
+
+  .step-desc {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-2);
+  }
+
+  @media (max-width: 1024px) {
+    .steps-line {
+      display: none;
+    }
+  }
+
+  /* Industries */
+  .industries {
+    gap: 20px;
+  }
+
+  .industry {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 30px;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--border);
+    background: #fff;
+  }
+
+  .industry-k {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--orange-text);
+  }
+
+  .industry-title {
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  .industry-desc {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-2);
+  }
+
+  .industry-all {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 30px;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--navy-700);
+    background: var(--navy-700);
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .industry-all:hover {
+    color: #fff;
+  }
+
+  .industry-all .industry-title {
+    color: #fff;
+  }
+
+  .industry-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    color: var(--orange);
+  }
+
+  /* Testimonials */
+  .quote {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin: 0;
+    padding: 30px;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--border);
+    background: #fff;
+  }
+
+  .quote-text {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.6;
+    color: #3b4c60;
+  }
+
+  .quote-by {
+    font-size: 14px;
+    color: var(--text-3);
+  }
+
+  .quote-by strong {
+    color: var(--navy-700);
+  }
+
+  /* FAQ */
+  .faq-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .faq-title {
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.1;
+  }
+
+  .lead--small {
+    font-size: 16px;
+  }
+
+  .faq-cta {
+    align-self: flex-start;
+    margin-top: 8px;
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .faq-item {
+    padding: 0 24px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    background: #fff;
+  }
+
+  .faq-q {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    min-height: 68px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .faq-q .plus {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--blue-50);
+    color: var(--blue);
+  }
+
+  .faq-a {
+    margin: 0 0 22px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-2);
+  }
+</style>
