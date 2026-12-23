@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>About Us – KochiLaptop.com</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#1677C8}a:hover{color:#0F5C9C}
+.kl{font-family:Inter,system-ui,sans-serif;color:#142B45;-webkit-font-smoothing:antialiased}
+.kl *{box-sizing:border-box}
+.kl h1,.kl h2,.kl h3,.kl .disp{font-family:'Space Grotesk',Inter,sans-serif;letter-spacing:-0.02em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.navlinks{display:flex;gap:28px;align-items:center}
+.burger.btn{display:none}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.split{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.kl input,.kl select,.kl textarea{font:inherit;font-size:15px;width:100%;padding:13px 14px;border-radius:12px;border:1px solid #2A4565;background:#0F2238;color:#FFFFFF;outline:none;transition:border-color .2s,box-shadow .2s}
+.kl input:focus,.kl select:focus,.kl textarea:focus{border-color:#FF7A1A;box-shadow:0 0 0 3px rgba(255,122,26,.25)}
+.kl label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#C5D3E2}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-go{background:#FF7A1A;color:#0A1A2C}
+.btn-go:hover{color:#0A1A2C;box-shadow:0 12px 30px -8px rgba(255,122,26,.6)}
+.btn-ghost{background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,.35)}
+.btn-ghost:hover{color:#FFFFFF;background:rgba(255,255,255,.08)}
+.btn-navy{background:#142B45;color:#FFFFFF}
+.btn-navy:hover{color:#FFFFFF;box-shadow:0 12px 30px -10px rgba(20,43,69,.6)}
+.card{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 50px -24px rgba(20,43,69,.35);border-color:#1677C8}
+.dotgrid{background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:28px 28px;animation:drift 40s linear infinite}
+@keyframes drift{to{background-position:280px 280px}}
+.glow{position:absolute;border-radius:50%;filter:blur(80px);opacity:.55;animation:glow 12s ease-in-out infinite alternate}
+@keyframes glow{to{transform:translate(60px,-40px) scale(1.15)}}
+.up{animation:up 1s cubic-bezier(.2,.8,.2,1) both}
+.d1{animation-delay:.1s}.d2{animation-delay:.25s}.d3{animation-delay:.4s}.d4{animation-delay:.55s}.d5{animation-delay:.7s}
+@keyframes up{from{transform:translateY(36px)}to{transform:none}}
+.float{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px)}}
+.float2{animation:float 7s ease-in-out -2s infinite}
+.float3{animation:float 8s ease-in-out -4s infinite}
+.draw{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.4s .9s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.caret{display:inline-block;width:2px;height:1em;background:#FF7A1A;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.scan{position:absolute;left:0;right:0;height:60px;background:linear-gradient(180deg,transparent,rgba(255,122,26,.12),transparent);animation:scan 4s linear infinite}
+@keyframes scan{from{top:-60px}to{top:100%}}
+.bar{transform-origin:left;animation:bar 2.4s cubic-bezier(.2,.8,.2,1) infinite alternate}
+@keyframes bar{from{transform:scaleX(.35)}to{transform:scaleX(1)}}
+.marquee{display:flex;width:max-content;animation:marq 32s linear infinite}
+.marquee:hover{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+.dash{background-image:linear-gradient(90deg,#1677C8 50%,transparent 50%);background-size:16px 2px;animation:dash 1s linear infinite}
+@keyframes dash{to{background-position:16px 0}}
+.pulse{position:absolute;inset:0;border-radius:999px;background:#FF7A1A;animation:pulse 2s ease-out infinite}
+@keyframes pulse{from{transform:scale(1);opacity:.6}to{transform:scale(1.7);opacity:0}}
+.live{width:8px;height:8px;border-radius:50%;background:#FF7A1A;box-shadow:0 0 0 0 rgba(255,122,26,.7);animation:live 1.8s infinite}
+@keyframes live{70%{box-shadow:0 0 0 8px rgba(255,122,26,0)}100%{box-shadow:0 0 0 0 rgba(255,122,26,0)}}
+.kl details summary{list-style:none;cursor:pointer}
+.kl details summary::-webkit-details-marker{display:none}
+.kl details[open] .plus{transform:rotate(45deg)}
+.plus{transition:transform .3s}
+@supports (animation-timeline: view()){
+.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 5% entry 95%}
+@keyframes rv{from{opacity:0;transform:translateY(48px) scale(.98)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){.kl *{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}}
+@media (max-width:1024px){
+.hero-grid,.split{grid-template-columns:1fr}
+.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g5{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:1fr}
+.steps-line{display:none}
+}
+@media (max-width:860px){
+.navlinks{display:none}
+.burger.btn{display:inline-flex}
+.navcta{display:none}
+}
+@media (max-width:640px){
+.g4,.g5,.g2,.formgrid{grid-template-columns:1fr}
+.hide-sm{display:none}
+.terms{flex-direction:column}
+}
+</style>
+</helmet>
+<div class="kl" style="width: 100%; background: #FFFFFF; position: relative; overflow-x: clip">
+
+<header style="position: sticky; top: 0; z-index: 50; background: rgba(10,26,44,0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.08)">
+<div class="wrap" style="display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px">
+<a href="Main.dc.html" aria-label="Kochi Laptops home" style="display: flex; align-items: center; text-decoration: none"><img src="/_blob/7e57470fb90c926388921903e462d680" alt="Kochi Laptops" style="height: 52px; width: auto; display: block"></a>
+<nav class="navlinks" aria-label="Main">
+<a href="Models.dc.html" style="color: #D5E0EC; text-decoration: none; font-size: 15px; font-weight: 500">Laptops</a>
+<a href="Pricing.dc.html" style="color: #D5E0EC; text-decoration: none; font-size: 15px; font-weight: 500">Pricing</a>
+<a href="Solutions.dc.html" style="color: #D5E0EC; text-decoration: none; font-size: 15px; font-weight: 500">Solutions</a>
+<a href="About.dc.html" style="color: #FF7A1A; text-decoration: none; font-size: 15px; font-weight: 700" aria-current="page">About</a>
+<a href="Contact.dc.html" style="color: #D5E0EC; text-decoration: none; font-size: 15px; font-weight: 500">Contact</a>
+</nav>
+<div style="display: flex; gap: 10px; align-items: center">
+<a class="btn btn-ghost navcta" href="tel:+910000000000" style="min-height: 44px; padding: 0 18px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
+Call us</a>
+<a class="btn btn-go navcta" href="Contact.dc.html" style="min-height: 44px; padding: 0 20px">Get a Quote</a>
+<button class="burger btn btn-ghost" type="button" aria-label="Open menu" onClick="{{toggleMenu}}" style="min-height: 44px; width: 44px; padding: 0">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+</button>
+</div>
+</div>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<div style="border-top: 1px solid rgba(255,255,255,0.08); padding: 12px 24px 20px; display: flex; flex-direction: column; gap: 4px">
+<a href="Models.dc.html" onClick="{{toggleMenu}}" style="color: #FFFFFF; text-decoration: none; padding: 12px 0; font-size: 17px; font-weight: 500">Laptops</a>
+<a href="Pricing.dc.html" onClick="{{toggleMenu}}" style="color: #FFFFFF; text-decoration: none; padding: 12px 0; font-size: 17px; font-weight: 500">Pricing</a>
+<a href="Solutions.dc.html" onClick="{{toggleMenu}}" style="color: #FFFFFF; text-decoration: none; padding: 12px 0; font-size: 17px; font-weight: 500">Solutions</a>
+<a href="About.dc.html" onClick="{{toggleMenu}}" style="color: #FF7A1A; text-decoration: none; padding: 12px 0; font-size: 17px; font-weight: 500">About</a>
+<a href="Contact.dc.html" onClick="{{toggleMenu}}" style="color: #FFFFFF; text-decoration: none; padding: 12px 0; font-size: 17px; font-weight: 500">Contact</a>
+<a class="btn btn-go" href="Contact.dc.html" onClick="{{toggleMenu}}" style="margin-top: 8px">Get a Quote</a>
+</div>
+</sc-if>
+</header>
+
+<section style="position: relative; background: #0A1A2C; color: #FFFFFF; padding: 64px 0 88px; overflow: hidden">
+<div class="dotgrid" style="position: absolute; inset: 0" aria-hidden="true"></div>
+<div class="glow" style="width: 460px; height: 460px; background: #1677C8; top: -200px; right: -60px" aria-hidden="true"></div>
+<div class="wrap" style="position: relative; display: flex; flex-direction: column; gap: 20px">
+<nav aria-label="Breadcrumb" class="up d1" style="display: flex; gap: 8px; font-size: 14px; color: #A9B8C9"><a href="Main.dc.html" style="color: #A9B8C9; text-decoration: none">Home</a><span aria-hidden="true">/</span><span style="color: #FFFFFF">About Us</span></nav>
+<span class="up d1" style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #FF7A1A">ABOUT US</span>
+<h1 class="up d2" style="margin: 0; font-size: clamp(38px, 5.5vw, 68px); line-height: 1.04; font-weight: 700; max-width: 900px">A Samecart Group initiative, powered by NVIG.</h1>
+<p class="up d3" style="margin: 0; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.6; color: #B8C7D8; max-width: 640px">KochiLaptop.com helps businesses cut upfront IT spend, keep costs predictable and focus on growth.</p>
+
+</div>
+</section>
+<section style="padding: 120px 0; background: #FFFFFF">
+<div class="wrap split" style="align-items: center">
+<div class="rv" style="display: flex; flex-direction: column; gap: 18px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #1677C8">OUR PARTNERSHIP</span>
+<h2 style="margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; font-weight: 700">Local business. Strong technology partner.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #4D5E72">KochiLaptop.com makes business computing affordable for startups, SMEs and growing teams. Samecart Group runs the business from Kochi. NVIG IT Solutions, Bengaluru, brings the hardware and technical know-how.</p>
+</div>
+<div class="rv" style="display: flex; flex-direction: column; gap: 16px">
+<div class="card" style="display: flex; align-items: center; gap: 20px; padding: 26px; border-radius: 22px; border: 1px solid #E2E8F0; background: #F5F7FA">
+<div data-picture-slot="contain" style="width: 88px; height: 88px; flex: none; border-radius: 18px; background: #E9EEF4; display: grid; place-items: center; font-size: 12px; color: #5B6B7D">Logo</div>
+<div><div style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #5B6B7D">BUSINESS OPERATOR</div><div class="disp" style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; margin-top: 4px">Samecart Group</div><div style="font-size: 14px; color: #4D5E72">Kochi, Kerala</div></div>
+</div>
+<div style="display: flex; justify-content: center; color: #1677C8" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></div>
+<div class="card" style="display: flex; align-items: center; gap: 20px; padding: 26px; border-radius: 22px; border: 1px solid #E2E8F0; background: #F5F7FA">
+<div data-picture-slot="contain" style="width: 88px; height: 88px; flex: none; border-radius: 18px; background: #E9EEF4; display: grid; place-items: center; font-size: 12px; color: #5B6B7D">Logo</div>
+<div><div style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #5B6B7D">TECHNOLOGY PARTNER</div><div class="disp" style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; margin-top: 4px">NVIG IT Solutions Pvt. Ltd.</div><div style="font-size: 14px; color: #4D5E72">Bengaluru, Karnataka</div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="padding: 0 0 120px; background: #FFFFFF">
+<div class="wrap">
+<div class="g3" style="gap: 20px">
+<div class="card rv" style="padding: 32px; border-radius: 24px; background: #142B45; color: #FFFFFF; border: 1px solid #142B45; display: flex; flex-direction: column; gap: 12px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #FF7A1A">OUR GOAL</span><p style="margin: 0; font-size: 18px; line-height: 1.6">Make professional computing affordable and easy for startups, SMEs and growing organisations.</p></div>
+<div class="card rv" style="padding: 32px; border-radius: 24px; background: #F5F7FA; border: 1px solid #E2E8F0; display: flex; flex-direction: column; gap: 12px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #1677C8">WHAT WE DO</span><p style="margin: 0; font-size: 18px; line-height: 1.6; color: #3B4C60">Rent business-series laptops monthly, deliver them ready to use, and support them on-site and on call.</p></div>
+<div class="card rv" style="padding: 32px; border-radius: 24px; background: #F5F7FA; border: 1px solid #E2E8F0; display: flex; flex-direction: column; gap: 12px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #1677C8">WHERE WE WORK</span><p style="margin: 0; font-size: 18px; line-height: 1.6; color: #3B4C60">Kochi and Ernakulam today, expanding across Kerala.</p></div>
+</div>
+</div>
+</section>
+<section style="padding: 120px 0; background: #F5F7FA">
+<div class="wrap">
+<div class="rv" style="display: flex; flex-direction: column; gap: 14px; max-width: 720px; margin-bottom: 56px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #1677C8">WHY KOCHILAPTOP</span>
+<h2 style="margin: 0; font-size: clamp(32px, 4vw, 52px); line-height: 1.08; font-weight: 700">Not just laptops. Laptops that keep working.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4D5E72">Every rental comes with people who look after it. That’s the difference between renting from us and buying a box online.</p>
+</div>
+<div class="g4">
+<sc-for list="{{usps}}" as="u" hint-placeholder-count="4">
+<article class="card rv" style="padding: 30px 26px; border-radius: 22px; border: 1px solid #E2E8F0; background: #FFFFFF; display: flex; flex-direction: column; gap: 16px; min-height: 280px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: #142B45; color: #FF7A1A">
+<sc-if value="{{u.i1}}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4M16 2v4"></path><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M3 10h18M9 16l2 2 4-4"></path></svg></sc-if>
+<sc-if value="{{u.i2}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"></path><path d="M9 12l2 2 4-4"></path></svg></sc-if>
+<sc-if value="{{u.i3}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path></svg></sc-if>
+<sc-if value="{{u.i4}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"></path></svg></sc-if>
+</span>
+<span class="disp" style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; color: #6B7A8C">{{u.n}}</span>
+</div>
+<h3 style="margin: 0; font-size: 21px; line-height: 1.25; font-weight: 700">{{u.t}}</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4D5E72">{{u.d}}</p>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+
+<div style="height: 120px; background: #FFFFFF"></div>
+<section style="padding: 0 0 120px; background: #FFFFFF">
+<div class="wrap">
+<div class="rv" style="position: relative; overflow: hidden; border-radius: 32px; background: #142B45; color: #FFFFFF; padding: clamp(36px, 5vw, 64px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px">
+<div class="glow" style="width: 380px; height: 380px; background: #FF6A00; bottom: -220px; left: -100px; opacity: 0.4" aria-hidden="true"></div>
+<div style="position: relative; display: flex; flex-direction: column; gap: 10px; max-width: 620px">
+<h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.1; font-weight: 700">Ready to equip your team?</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #B8C7D8">Business laptops from ₹2,000 a month. Minimum 4 laptops, 6 months.</p>
+</div>
+<div style="position: relative; display: flex; flex-wrap: wrap; gap: 12px">
+<a class="btn btn-go" href="Contact.dc.html" style="min-height: 54px; padding: 0 28px; font-size: 16px">Request a Quote <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a class="btn btn-ghost" href="https://wa.me/910000000000" style="min-height: 54px; padding: 0 26px; font-size: 16px">Chat on WhatsApp</a>
+</div>
+</div>
+</div>
+</section>
+<footer style="background: #071423; color: #A9B8C9; padding: 64px 0 32px">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 340px">
+<img src="/_blob/7e57470fb90c926388921903e462d680" alt="Kochi Laptops" style="height: 60px; width: auto; display: block; align-self: flex-start">
+<p style="margin: 0; font-size: 15px; line-height: 1.6">Business laptop rentals made easy. A Samecart Group initiative in association with NVIG IT Solutions Pvt. Ltd.</p>
+</div>
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 56px; font-size: 15px">
+<div style="display: flex; flex-direction: column; gap: 10px"><strong style="color: #FFFFFF">Rentals</strong><a href="Models.dc.html" style="color: #A9B8C9; text-decoration: none">Laptop models</a><a href="Pricing.dc.html" style="color: #A9B8C9; text-decoration: none">Pricing</a><a href="Main.dc.html#how" style="color: #A9B8C9; text-decoration: none">How it works</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><strong style="color: #FFFFFF">Company</strong><a href="About.dc.html" style="color: #A9B8C9; text-decoration: none">About us</a><a href="Solutions.dc.html" style="color: #A9B8C9; text-decoration: none">Solutions</a><a href="Contact.dc.html" style="color: #A9B8C9; text-decoration: none">Contact</a></div>
+</nav>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 13px">
+<span>© 2026 KochiLaptop.com · All rights reserved</span>
+<span>Prices exclude GST. Terms apply.</span>
+</div>
+</div>
+</footer>
+
+<a href="https://wa.me/910000000000" aria-label="Chat with us on WhatsApp" style="position: fixed; right: 24px; bottom: 24px; z-index: 60; width: 60px; height: 60px; border-radius: 999px; display: grid; place-items: center; text-decoration: none">
+<span class="pulse" aria-hidden="true"></span>
+<span style="position: relative; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 999px; background: #FF7A1A; color: #0A1A2C; box-shadow: 0 16px 30px -10px rgba(0,0,0,0.45)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5z"></path></svg></span>
+</a>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3020}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { menuOpen: false, sent: false };
+  }
+  renderVals() {
+    const m = ['Startups', 'SMEs', 'IT & Software', 'BPOs', 'Digital agencies', 'Training institutes', 'Corporate project teams'];
+    return {
+      menuOpen: this.state.menuOpen,
+      toggleMenu: () => this.setState({ menuOpen: !this.state.menuOpen }),
+      sent: this.state.sent,
+      notSent: !this.state.sent,
+      submit: (e) => { e.preventDefault(); this.setState({ sent: true }); },
+      marqueeItems: m.concat(m),
+      usps: [
+        { n: '01', i1: true, t: 'Regular engineer visits', d: 'Our engineers visit your office on a fixed schedule to check laptop health and catch problems early.' },
+        { n: '02', i2: true, t: 'Business-series machines', d: 'Business-class laptops from reputed brands, picked for daily professional use.' },
+        { n: '03', i3: true, t: 'Gen 8+ with Windows 11', d: '8th Gen or newer processors with Windows 11 preloaded, so your team works on modern systems.' },
+        { n: '04', i4: true, t: 'Engineers on call', d: 'Experienced hardware engineers on call to fix issues fast and cut downtime.' }
+      ],
+      models: [
+        { name: 'Entry-level', tag: 'Office & admin', cpu: 'Core i3 or equal', ram: '8GB', ssd: '256GB SSD', use: 'Office apps, admin', price: '₹2,000' },
+        { name: 'Professional', tag: 'Most teams', cpu: 'Core i5 or equal', ram: '8–16GB', ssd: '256–512GB SSD', use: 'SMEs, pro teams', price: '[PRICE]' },
+        { name: 'Premium', tag: 'Power users', cpu: 'Core i5/i7 or equal', ram: '16GB', ssd: '512GB SSD', use: 'Developers, managers', price: '[PRICE]' }
+      ],
+      steps: [
+        { n: '1', t: 'Share your needs', d: 'Tell us quantity, configuration, location and rental period.' },
+        { n: '2', t: 'Get a quotation', d: 'We send a custom rental proposal for your team.' },
+        { n: '3', t: 'Verify & sign', d: 'Quick business KYC, deposit and rental agreement.' },
+        { n: '4', t: 'We deliver', d: 'Laptops arrive configured and ready to use.' },
+        { n: '5', t: 'Ongoing support', d: 'Pay monthly. Get engineer visits and on-call help.' }
+      ],
+      solutions: [
+        { k: '01 / STARTUPS', t: 'Startups', d: 'Get 4–20 laptops without burning your funding on hardware.' },
+        { k: '02 / SMEs', t: 'Growing SMEs', d: 'Equip new hires or a new office without a big purchase.' },
+        { k: '03 / IT & SOFTWARE', t: 'IT & software teams', d: 'Reliable machines for developers, agencies, BPOs and IT service firms.' },
+        { k: '04 / TRAINING', t: 'Training institutions', d: 'Set up computer labs and batches without owning the equipment.' },
+        { k: '05 / CORPORATE', t: 'Corporate project teams', d: 'Short-term laptops for projects, branches or extra staff.' }
+      ],
+      quotes: [1, 2, 3],
+      includes: [
+        { t: 'Gen 8+ processors', d: '8th Gen or newer Intel Core or equivalent.' },
+        { t: 'Windows 11 preloaded', d: 'Ready to use on delivery, subject to hardware compatibility.' },
+        { t: 'Engineer visits', d: 'Regular health checks at your office, on an agreed schedule.' },
+        { t: 'On-call support', d: 'Experienced hardware engineers to fix issues fast.' }
+      ],
+      specs: [
+        { k: 'Processor', v: 'Intel Core i5 or equivalent, Gen 8+' },
+        { k: 'Memory', v: '8GB – 16GB RAM' },
+        { k: 'Storage', v: '256GB – 512GB SSD' },
+        { k: 'Operating system', v: 'Windows 11 preloaded' },
+        { k: 'Best for', v: 'SMEs and professional teams' },
+        { k: 'Support', v: 'Engineer visits + on-call help' }
+      ],
+      teams: [
+        { label: 'Team of 4 laptops', monthly: '₹8,000', advance: '₹24,000', six: '₹48,000' },
+        { label: 'Team of 10 laptops', monthly: '₹20,000', advance: '₹60,000', six: '₹1,20,000' },
+        { label: 'Team of 20 laptops', monthly: '₹40,000', advance: '₹1,20,000', six: '₹2,40,000' }
+      ],
+      payTerms: [
+        { n: '01', t: '3 months in advance', d: 'Rent for the first 3 months is paid before delivery. It is adjusted against your first 3 months, not an extra fee.' },
+        { n: '02', t: 'Then monthly in advance', d: 'From month 4, rent is paid monthly on or before the agreed due date.' },
+        { n: '03', t: 'Refundable security deposit', d: 'May apply, based on model and requirement. The amount is shown in your quotation.' },
+        { n: '04', t: 'GST extra', d: 'Rental rates exclude GST and other applicable taxes.' },
+        { n: '05', t: 'Delivery and installation', d: 'Any delivery, installation or collection charges are listed in your quotation.' }
+      ],
+      solDetail: [
+        { n: '01', t: 'Startups', d: 'New companies that need 4–20 laptops without spending funding on hardware.', h1: 'Start with just 4 laptops', h2: 'No big upfront spend', h3: 'Add laptops as you hire', fit: 'Entry-level or Professional' },
+        { n: '02', t: 'Growing SMEs', d: 'Businesses adding staff or opening a new office.', h1: 'Equip new hires quickly', h2: 'One consolidated monthly bill', h3: 'Regular engineer health checks', fit: 'Professional' },
+        { n: '03', t: 'IT & software companies', d: 'Development teams, digital agencies, BPOs and IT service providers.', h1: 'Higher-spec machines for developers', h2: 'On-call hardware engineers', h3: 'Less downtime for your team', fit: 'Premium or Professional' },
+        { n: '04', t: 'Training institutions', d: 'Computer training centres, colleges and professional training organisations.', h1: 'Set up labs without buying', h2: 'Same configuration across a batch', h3: 'Maintenance handled for you', fit: 'Entry-level' },
+        { n: '05', t: 'Corporate project teams', d: 'Organisations that need laptops for projects, branches or extra staff.', h1: 'Laptops for the project period', h2: 'Deployed ready to use', h3: 'Clear terms for renewal', fit: 'Professional or Premium' }
+      ],
+      faqs: [
+        { q: 'What is the minimum order?', a: 'You need to rent at least 4 laptops, for a minimum of 6 months.' },
+        { q: 'How does payment work?', a: 'The first 3 months are paid in advance before delivery. This is adjusted against your first 3 months of rent, not an extra fee. After that, rent is paid monthly in advance.' },
+        { q: 'Is GST included in the price?', a: 'No. Rates are exclusive of GST. GST, security deposit and any delivery charges are shown separately in your quotation.' },
+        { q: 'Do I need to pay a security deposit?', a: 'A refundable security deposit may be needed, based on the laptop model and your requirement. The exact amount is shown in your quotation.' },
+        { q: 'What support do I get?', a: 'Engineers visit your office at agreed intervals, and experienced hardware engineers are on call for issues. Exact coverage is set in your service agreement.' },
+        { q: 'Which areas do you serve?', a: 'We currently serve Kochi and Ernakulam, with plans to expand across Kerala.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

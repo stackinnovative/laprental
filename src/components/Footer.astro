@@ -1,0 +1,111 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-on-dark.png';
+import { site } from '../data/site';
+import { getFooterGroups } from '../lib/content';
+
+const year = new Date().getFullYear();
+const groups = getFooterGroups();
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <Image src={logo} alt={site.brandName} height={60} />
+        <p>{site.footerLine}</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        {
+          groups.map((group) => (
+            <div class="footer-col">
+              <strong>{group.title}</strong>
+              {group.links.map((link) => (
+                <a href={link.href}>{link.label}</a>
+              ))}
+            </div>
+          ))
+        }
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© {year} {site.copyrightName} · All rights reserved</span>
+      <span>Prices exclude GST. Terms apply.</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--navy-900);
+    color: var(--on-dark-3);
+    padding: 64px 0 32px;
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .footer-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 340px;
+  }
+
+  .footer-brand :global(img) {
+    height: 60px;
+    width: auto;
+  }
+
+  .footer-brand p {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 56px;
+    font-size: 15px;
+  }
+
+  .footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-col strong {
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .footer-col a {
+    color: var(--on-dark-3);
+    text-decoration: none;
+  }
+
+  .footer-col a:hover {
+    color: #fff;
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 13px;
+  }
+</style>

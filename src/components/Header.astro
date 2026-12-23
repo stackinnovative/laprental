@@ -1,0 +1,161 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-on-dark.png';
+import { site } from '../data/site';
+import { getNavLinks } from '../lib/content';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`);
+const links = getNavLinks();
+---
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="/" aria-label={`${site.brandName} home`}>
+      <Image src={logo} alt={site.brandName} height={52} />
+    </a>
+
+    <nav id="site-nav" class="navlinks" aria-label="Main" data-nav>
+      {
+        links.map((link) => (
+          <a
+            class="navlink"
+            href={link.href}
+            aria-current={isActive(link.href) ? 'page' : undefined}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <a class="btn btn-go menu-cta" href="/contact">Get a Quote</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm navcta" href={site.phoneHref}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
+        Call us
+      </a>
+      <a class="btn btn-go btn-sm navcta" href="/contact">Get a Quote</a>
+      <button class="btn btn-ghost burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  import '../scripts/mobile-menu.js';
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(10, 26, 44, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 72px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  .logo :global(img) {
+    height: 52px;
+    width: auto;
+  }
+
+  .navlinks {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .navlink {
+    color: var(--on-dark);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .navlink:hover {
+    color: #fff;
+  }
+
+  .navlink[aria-current='page'] {
+    color: var(--orange);
+    font-weight: 700;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .burger {
+    display: none;
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
+
+  .menu-cta {
+    display: none;
+  }
+
+  /* Under 860px the links drop below the logo. Without JS they stay visible.
+     With JS, the burger toggles them. */
+  @media (max-width: 860px) {
+    .header-inner {
+      flex-wrap: wrap;
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
+
+    .navcta {
+      display: none;
+    }
+
+    .navlinks {
+      order: 3;
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .navlink {
+      padding: 12px 0;
+      font-size: 17px;
+    }
+
+    .menu-cta {
+      display: inline-flex;
+      margin-top: 8px;
+    }
+
+    :global(html.js) .burger {
+      display: inline-flex;
+    }
+
+    :global(html.js) .navlinks:not(.is-open) {
+      display: none;
+    }
+  }
+</style>

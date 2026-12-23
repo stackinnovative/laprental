@@ -1,0 +1,738 @@
+/* Kochi Laptops – global styles.
+   Tokens: BUILD_SPEC.md section 3. Classes: taken from design/*.dc.html <helmet> CSS.
+   Animation rule (CLAUDE.md): only transform and opacity animate.
+   Effects that used to animate other properties are rewritten with pseudo-elements. */
+
+/* ---------- Tokens ---------- */
+:root {
+  --navy-900: #071423; /* footer */
+  --navy-800: #0a1a2c; /* hero / dark sections */
+  --navy-700: #142b45; /* primary dark, cards, headings */
+  --navy-600: #1b3150;
+  --orange: #ff7a1a; /* accent: buttons, highlights (navy text on it) */
+  --orange-glow: #ff6a00;
+  --orange-text: #c2410c; /* orange text on white (passes contrast) */
+  --orange-50: #ffedd5;
+  --blue: #1677c8; /* eyebrows, links */
+  --blue-dark: #0f5c9c;
+  --blue-50: #e4f0fb;
+  --bg-soft: #f5f7fa;
+  --border: #e2e8f0;
+  --text: #142b45;
+  --text-2: #4d5e72;
+  --text-3: #5b6b7d;
+  --on-dark: #d5e0ec;
+  --on-dark-2: #b8c7d8;
+  --on-dark-3: #a9b8c9;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', sans-serif;
+  --radius-card: 22px;
+  --radius-panel: 28px;
+  --radius-pill: 999px;
+  --container: 1200px;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--blue);
+}
+
+a:hover {
+  color: var(--blue-dark);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+/* ---------- Layout helpers ---------- */
+.wrap {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 120px 0;
+  background: #fff;
+}
+
+.section--soft {
+  background: var(--bg-soft);
+}
+
+.section--dark {
+  background: var(--navy-800);
+  color: #fff;
+}
+
+.g2 {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.g3 {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.g4 {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.g5 {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.split {
+  display: grid;
+  gap: 56px;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: start;
+}
+
+.formgrid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: var(--navy-800);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* ---------- Type ---------- */
+.eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.eyebrow--orange {
+  color: var(--orange);
+}
+
+.h2 {
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1.08;
+  font-weight: 700;
+}
+
+.lead {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+/* ---------- Buttons ---------- */
+/* Hover shadows and tints sit on pseudo-elements and fade with opacity. */
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+
+.btn-lg {
+  min-height: 54px;
+  padding: 0 28px;
+  font-size: 16px;
+}
+
+.btn-sm {
+  min-height: 44px;
+  padding: 0 18px;
+}
+
+.btn-go {
+  background: var(--orange);
+  color: var(--navy-800);
+}
+
+.btn-go:hover {
+  color: var(--navy-800);
+}
+
+.btn-go::after {
+  box-shadow: 0 12px 30px -8px rgba(255, 122, 26, 0.6);
+}
+
+.btn-go:hover::after {
+  opacity: 1;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.btn-ghost:hover {
+  color: #fff;
+}
+
+.btn-ghost::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0.08);
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+
+.btn-ghost:hover::before {
+  opacity: 1;
+}
+
+.btn-navy {
+  background: var(--navy-700);
+  color: #fff;
+}
+
+.btn-navy:hover {
+  color: #fff;
+}
+
+.btn-navy::after {
+  box-shadow: 0 12px 30px -10px rgba(20, 43, 69, 0.6);
+}
+
+.btn-navy:hover::after {
+  opacity: 1;
+}
+
+/* ---------- Cards ---------- */
+/* Lift on transform; shadow and blue border are overlays that fade in. */
+.card {
+  position: relative;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.card::before,
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
+}
+
+.card::before {
+  inset: -1px;
+  border: 1px solid var(--blue);
+}
+
+.card::after {
+  box-shadow: 0 24px 50px -24px rgba(20, 43, 69, 0.35);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+.card:hover::before,
+.card:hover::after {
+  opacity: 1;
+}
+
+/* ---------- Forms (used on dark panels) ---------- */
+input,
+select,
+textarea {
+  font: inherit;
+  font-size: 15px;
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #2a4565;
+  border-radius: 12px;
+  background: #0f2238;
+  color: #fff;
+  outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(255, 122, 26, 0.25);
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #c5d3e2;
+}
+
+/* ---------- Disclosure (FAQ) ---------- */
+details summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+details[open] .plus {
+  transform: rotate(45deg);
+}
+
+.plus {
+  transition: transform 0.3s;
+}
+
+/* ---------- Backgrounds and decoration ---------- */
+/* Dot grid: an oversized layer moved with transform. 280px = 10 tiles, so the loop is seamless. */
+.dotgrid {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.dotgrid::before {
+  content: '';
+  position: absolute;
+  inset: -280px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 28px 28px;
+  animation: drift 40s linear infinite;
+}
+
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.55;
+  pointer-events: none;
+  animation: glow 12s ease-in-out infinite alternate;
+}
+
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.float2 {
+  animation: float 7s ease-in-out -2s infinite;
+}
+
+.float3 {
+  animation: float 8s ease-in-out -4s infinite;
+}
+
+/* Underline draw ("Don't buy"): scaleX on the SVG instead of stroke-dashoffset. */
+.draw {
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: draw 1.4s 0.9s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+}
+
+/* Dashed step line: a wider dash layer slides by one 16px period. Parent needs overflow hidden. */
+.dash {
+  position: relative;
+  overflow: hidden;
+}
+
+.dash::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -16px;
+  right: -16px;
+  background-image: linear-gradient(90deg, var(--blue) 50%, transparent 50%);
+  background-size: 16px 2px;
+  animation: dash 1s linear infinite;
+}
+
+/* Live dot: a ring behind the dot scales and fades. */
+.live {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
+.live::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--orange);
+  animation: live 1.8s infinite;
+}
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--orange);
+  vertical-align: -2px;
+  animation: blink 1s steps(1) infinite;
+}
+
+.bar {
+  transform-origin: left;
+  animation: bar 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite alternate;
+}
+
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marq 32s linear infinite;
+}
+
+.marquee:hover {
+  animation-play-state: paused;
+}
+
+.pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--orange);
+  animation: pulse 2s ease-out infinite;
+}
+
+.wheel {
+  animation: wheel 1.6s ease-in-out infinite;
+}
+
+/* ---------- Load and scroll reveal ---------- */
+.up {
+  animation: up 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.d1 {
+  animation-delay: 0.1s;
+}
+
+.d2 {
+  animation-delay: 0.25s;
+}
+
+.d3 {
+  animation-delay: 0.4s;
+}
+
+.d4 {
+  animation-delay: 0.55s;
+}
+
+.d5 {
+  animation-delay: 0.7s;
+}
+
+/* Elements stay visible unless the browser supports scroll-driven animations. */
+@supports (animation-timeline: view()) {
+  .rv {
+    animation: rv linear both;
+    animation-timeline: view();
+    animation-range: entry 5% entry 95%;
+  }
+}
+
+/* ---------- Laptop scroll hero (BUILD_SPEC section 6) ---------- */
+.lapsec {
+  height: calc(min(100vh, 900px) + 1400px);
+}
+
+.lapsec.flat {
+  height: auto;
+}
+
+.lapstage {
+  height: min(100vh, 900px);
+}
+
+.flat .lapstage {
+  position: relative;
+}
+
+.lapwrap {
+  --zs: 30%;
+  top: calc(50% + 64px);
+  width: min(80%, 680px, calc((min(100vh, 900px) - 300px) * 1.25));
+}
+
+/* ---------- Keyframes (transform and opacity only) ---------- */
+@keyframes drift {
+  to {
+    transform: translate3d(280px, 280px, 0);
+  }
+}
+
+@keyframes glow {
+  to {
+    transform: translate(60px, -40px) scale(1.15);
+  }
+}
+
+@keyframes up {
+  from {
+    transform: translateY(36px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes rv {
+  from {
+    opacity: 0;
+    transform: translateY(48px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes draw {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes dash {
+  to {
+    transform: translate3d(16px, 0, 0);
+  }
+}
+
+@keyframes live {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes bar {
+  from {
+    transform: scaleX(0.35);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes marq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+@keyframes wheel {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  .g3 {
+    grid-template-columns: 1fr;
+  }
+
+  .g4,
+  .g5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .wrap {
+    padding: 0 20px;
+  }
+
+  .section {
+    padding: 72px 0;
+  }
+
+  .g2,
+  .g4,
+  .g5,
+  .formgrid {
+    grid-template-columns: 1fr;
+  }
+
+  .lapsec {
+    height: calc(min(100vh, 900px) + 1000px);
+  }
+
+  .lapwrap {
+    --zs: 0%;
+    top: calc(50% + 50px);
+    width: 76%;
+  }
+
+  .hide-sm {
+    display: none;
+  }
+}
+
+/* ---------- Reduced motion (BUILD_SPEC section 7) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Animations are off, so the end state must be set explicitly. */
+  .draw {
+    transform: none;
+  }
+}
