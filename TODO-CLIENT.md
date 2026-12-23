@@ -28,6 +28,12 @@ Everything the client must supply before launch. Placeholder text stays visible 
 
 ## Brand
 - [ ] Confirm brand spelling for copy: "Kochi Laptops" (logo) vs "KochiLaptop" (domain and copyright)
+- [ ] Confirm the domain (`kochilaptop.com` is assumed in `src/data/site.ts` and `astro.config.mjs`). Sitemap, robots.txt and canonical URLs depend on it.
+- [ ] Review the generated social share image (`public/og-image.png`) and icons (`public/favicon-32.png`, `public/apple-touch-icon.png`). They are cropped from the logo.
+
+## SEO
+- [ ] Business phone number for LocalBusiness structured data. It is left out until the real number is set.
+- [ ] Business street address for LocalBusiness structured data (optional, helps local search).
 
 ## Services
 - [ ] Web3Forms access key (for the quote form, phase 6). Set `PUBLIC_WEB3FORMS_KEY` in `.env`.

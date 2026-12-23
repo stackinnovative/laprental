@@ -3,6 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import LaptopHero from '../components/LaptopHero.astro';
 import Marquee from '../components/Marquee.astro';
 import CtaBand from '../components/CtaBand.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { site } from '../data/site';
 import {
   getBuyingDrawbacks,
   getFaqs,
@@ -17,12 +19,40 @@ const steps = getSteps();
 const solutions = getSolutions();
 const quotes = getQuotePlaceholders();
 const faqs = getFaqs();
+
+// Phone is left out of LocalBusiness until the client supplies the real number (TODO-CLIENT.md).
+const localBusinessJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: site.brandName,
+  url: site.url,
+  description:
+    'Business laptops on monthly rent in Kochi and Ernakulam. Minimum 4 laptops for 6 months, with engineer visits and on-call support.',
+  areaServed: [
+    { '@type': 'City', name: 'Kochi' },
+    { '@type': 'City', name: 'Ernakulam' },
+  ],
+};
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: { '@type': 'Answer', text: faq.a },
+  })),
+};
 ---
 
 <BaseLayout
   title="Business Laptop Rentals in Kochi | Kochi Laptops"
   description="Business laptops on monthly rent in Kochi and Ernakulam. Minimum 4 laptops for 6 months, with engineer visits and on-call support."
 >
+  <Fragment slot="head">
+    <JsonLd data={localBusinessJsonLd} />
+    <JsonLd data={faqJsonLd} />
+  </Fragment>
   <LaptopHero />
   <Marquee items={getMarqueeItems()} />
 

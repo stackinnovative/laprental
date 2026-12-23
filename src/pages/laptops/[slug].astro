@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import JsonLd from '../../components/JsonLd.astro';
 import { site } from '../../data/site';
 import { formatPrice, getModels, type Model } from '../../lib/content';
 
@@ -19,12 +20,41 @@ interface Props {
 const { model } = Astro.props;
 const others = getModels().filter((item) => item.slug !== model.slug);
 const price = formatPrice(model.monthlyPrice);
+const modelDescription = `${model.title} laptops on monthly rent in Kochi and Ernakulam. ${model.shortCpu}, ${model.ram} RAM, ${model.ssd}, Windows 11 preloaded.`;
+const modelUrl = new URL(`/laptops/${model.slug}`, site.url).href;
+
+// Offer is only added once the client sets a monthly price (null = not yet set).
+const productJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: `${model.title} Laptop Rental`,
+  description: modelDescription,
+  url: modelUrl,
+  ...(model.monthlyPrice !== null && {
+    offers: {
+      '@type': 'Offer',
+      url: modelUrl,
+      priceCurrency: 'INR',
+      price: model.monthlyPrice,
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        price: model.monthlyPrice,
+        priceCurrency: 'INR',
+        referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' },
+      },
+      availability: 'https://schema.org/InStock',
+    },
+  }),
+};
 ---
 
 <BaseLayout
   title={`${model.title} Rental | Kochi Laptops`}
-  description={`${model.title} laptops on monthly rent in Kochi and Ernakulam. ${model.shortCpu}, ${model.ram} RAM, ${model.ssd}, Windows 11 preloaded.`}
+  description={modelDescription}
 >
+  <Fragment slot="head">
+    <JsonLd data={productJsonLd} />
+  </Fragment>
   <section class="detail">
     <div class="wrap">
       <div class="detail-crumb">

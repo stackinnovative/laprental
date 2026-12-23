@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kochilaptop.com/sitemap-index.xml

@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found | Kochi Laptops"
+  description="This page could not be found. Go back to Kochi Laptops for business laptop rentals in Kochi and Ernakulam."
+  noindex={true}
+>
+  <section class="notfound">
+    <div class="wrap notfound-inner">
+      <p class="eyebrow">Error 404</p>
+      <h1>Page not found</h1>
+      <p class="lead">The page you are looking for has moved or does not exist.</p>
+      <div class="cta-row">
+        <a class="btn btn-go btn-lg" href="/">Back to home</a>
+        <a class="btn btn-ghost btn-lg" href="/laptops">See laptop models</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound {
+    padding: 160px 0 120px;
+    background: #fff;
+  }
+
+  .notfound-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    max-width: 680px;
+  }
+
+  .notfound-inner h1 {
+    font-size: clamp(40px, 6vw, 64px);
+    line-height: 1.05;
+    font-weight: 700;
+  }
+
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  @media (max-width: 640px) {
+    .notfound {
+      padding: 110px 0 72px;
+    }
+  }
+</style>
