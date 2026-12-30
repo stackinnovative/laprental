@@ -4,47 +4,51 @@ import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
 import { getAboutPoints, getUsps } from '../lib/content';
+import { cms } from '../data/cms';
+
+const t = cms.text.about;
+const s = cms.text.shared;
 
 const points = getAboutPoints();
 const usps = getUsps();
 ---
 
 <BaseLayout
-  title="About Kochi Laptops | Samecart Group and NVIG"
-  description="Kochi Laptops is a Samecart Group initiative in association with NVIG IT Solutions. Business laptop rentals with engineer visits and on-call support in Kochi and Ernakulam."
+  title={t.title}
+  description={t.description}
 >
   <PageHero
-    breadcrumb={[{ label: 'Home', href: '/' }, { label: 'About Us' }]}
-    eyebrow="About us"
-    title="A Samecart Group initiative, powered by NVIG."
-    sub="KochiLaptop.com helps businesses cut upfront IT spend, keep costs predictable and focus on growth."
+    breadcrumb={[{ label: s.breadcrumbHome, href: '/' }, { label: t.breadcrumb }]}
+    eyebrow={t.eyebrow}
+    title={t.heroTitle}
+    sub={t.sub}
   />
 
   <!-- Partnership -->
   <section class="section">
     <div class="wrap split partnership">
       <div class="rv partner-copy">
-        <p class="eyebrow">Our partnership</p>
-        <h2 class="h2">Local business. Strong technology partner.</h2>
-        <p class="partner-text">KochiLaptop.com makes business computing affordable for startups, SMEs and growing teams. Samecart Group runs the business from Kochi. NVIG IT Solutions, Bengaluru, brings the hardware and technical know-how.</p>
+        <p class="eyebrow">{t.partnerEyebrow}</p>
+        <h2 class="h2">{t.partnerTitle}</h2>
+        <p class="partner-text">{t.partnerText}</p>
       </div>
 
       <div class="rv partner-cards">
         <div class="card partner-card">
           <div class="photo-slot logo-slot" data-picture-slot="contain">Logo</div>
           <div>
-            <p class="partner-label">BUSINESS OPERATOR</p>
-            <p class="partner-name">Samecart Group</p>
-            <p class="partner-place">Kochi, Kerala</p>
+            <p class="partner-label">{t.operatorLabel}</p>
+            <p class="partner-name">{t.operatorName}</p>
+            <p class="partner-place">{t.operatorPlace}</p>
           </div>
         </div>
         <div class="partner-plus" aria-hidden="true"><Icon name="plus" size={24} /></div>
         <div class="card partner-card">
           <div class="photo-slot logo-slot" data-picture-slot="contain">Logo</div>
           <div>
-            <p class="partner-label">TECHNOLOGY PARTNER</p>
-            <p class="partner-name">NVIG IT Solutions Pvt. Ltd.</p>
-            <p class="partner-place">Bengaluru, Karnataka</p>
+            <p class="partner-label">{t.partnerLabel}</p>
+            <p class="partner-name">{t.partnerName}</p>
+            <p class="partner-place">{t.partnerPlace}</p>
           </div>
         </div>
       </div>
@@ -69,9 +73,9 @@ const usps = getUsps();
   <section class="section section--soft">
     <div class="wrap">
       <div class="section-head rv">
-        <p class="eyebrow">Why KochiLaptop</p>
-        <h2 class="h2">Not just laptops. Laptops that keep working.</h2>
-        <p class="lead">Every rental comes with people who look after it. That’s the difference between renting from us and buying a box online.</p>
+        <p class="eyebrow">{t.whyEyebrow}</p>
+        <h2 class="h2">{t.whyTitle}</h2>
+        <p class="lead">{t.whyLead}</p>
       </div>
       <div class="g4">
         {

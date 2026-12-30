@@ -3,6 +3,9 @@ import { Image } from 'astro:assets';
 import logo from '../assets/logo-on-dark.png';
 import { site } from '../data/site';
 import { getFooterGroups } from '../lib/content';
+import { cms } from '../data/cms';
+
+const t = cms.text.shared;
 
 const year = new Date().getFullYear();
 const groups = getFooterGroups();
@@ -29,8 +32,8 @@ const groups = getFooterGroups();
       </nav>
     </div>
     <div class="footer-bottom">
-      <span>© {year} {site.copyrightName} · All rights reserved</span>
-      <span>Prices exclude GST. Terms apply.</span>
+      <span>© {year} {site.copyrightName} · {t.footerRights}</span>
+      <span>{t.footerTerms}</span>
     </div>
   </div>
 </footer>

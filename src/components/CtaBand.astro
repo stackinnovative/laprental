@@ -1,6 +1,10 @@
 ---
 import { pricing, site } from '../data/site';
 import { formatPrice } from '../lib/content';
+import { cms } from '../data/cms';
+import { fill } from '../lib/text';
+
+const t = cms.text.shared;
 
 interface Props {
   // Design has a 120px white gap above the band on some pages, and none on others.
@@ -15,15 +19,15 @@ const { topGap = true } = Astro.props;
     <div class="cta-box rv">
       <div class="glow cta-glow" aria-hidden="true"></div>
       <div class="cta-text">
-        <h2 class="cta-title">Ready to equip your team?</h2>
-        <p>Business laptops from {formatPrice(pricing.monthly.entry)} a month. Minimum {pricing.minLaptops} laptops, {pricing.minMonths} months.</p>
+        <h2 class="cta-title">{t.ctaTitle}</h2>
+        <p>{fill(t.ctaText, { price: formatPrice(pricing.monthly.entry), minLaptops: pricing.minLaptops, minMonths: pricing.minMonths })}</p>
       </div>
       <div class="cta-actions">
         <a class="btn btn-go btn-lg" href="/contact">
-          Request a Quote
+          {t.ctaRequest}
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
         </a>
-        <a class="btn btn-ghost btn-lg" href={site.whatsappHref}>Chat on WhatsApp</a>
+        <a class="btn btn-ghost btn-lg" href={site.whatsappHref}>{t.ctaWhatsapp}</a>
       </div>
     </div>
   </div>

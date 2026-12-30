@@ -17,6 +17,8 @@ if (form) {
   const endpoint = 'https://api.web3forms.com/submit';
   const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY;
   const whatsappBase = form.dataset.whatsapp;
+  // Visitor-facing messages come from the CMS (see QuoteForm.astro).
+  const msg = JSON.parse(form.dataset.messages || '{}');
 
   // Pre-select the configuration from ?model=, if it is one we know.
   const model = new URLSearchParams(window.location.search).get('model');
@@ -26,20 +28,20 @@ if (form) {
   }
 
   const rules = {
-    company: (v) => (v.trim().length >= 2 ? '' : 'Enter your company name.'),
-    name: (v) => (v.trim().length >= 2 ? '' : 'Enter the name of the contact person.'),
+    company: (v) => (v.trim().length >= 2 ? '' : msg.company),
+    name: (v) => (v.trim().length >= 2 ? '' : msg.name),
     phone: (v) =>
       /^(\+91)?[6-9]\d{9}$/.test(v.replace(/[\s-]/g, ''))
         ? ''
-        : 'Enter a 10-digit Indian mobile number, for example +91 98765 43210.',
+        : msg.phone,
     email: (v) =>
-      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Enter a valid email address.',
-    location: (v) => (v.trim() ? '' : 'Enter your business location.'),
+      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : msg.email,
+    location: (v) => (v.trim() ? '' : msg.location),
     laptops: (v) => {
       const count = Number(v);
       return Number.isInteger(count) && count >= Number(form.dataset.minLaptops)
         ? ''
-        : `We rent to teams of ${form.dataset.minLaptops} laptops or more. For fewer, message us on WhatsApp.`;
+        : msg.laptops;
     },
   };
 
@@ -127,7 +129,7 @@ if (form) {
 
     const firstInvalid = checkAll();
     if (firstInvalid) {
-      setStatus('Please check the highlighted fields.');
+      setStatus(msg.highlight);
       firstInvalid.focus();
       return;
     }
@@ -141,7 +143,7 @@ if (form) {
     }
 
     if (!accessKey) {
-      setStatus('The form is not set up yet. Please message us on WhatsApp instead.');
+      setStatus(msg.notSetUp);
       return;
     }
 
@@ -163,7 +165,7 @@ if (form) {
       if (!response.ok || !result.success) throw new Error(result.message || 'Request failed');
       showSuccess(data);
     } catch {
-      setStatus('Something went wrong and your request was not sent. Please try again, or message us on WhatsApp.');
+      setStatus(msg.send);
       submitBtn.disabled = false;
       submitBtn.textContent = submitLabel;
     }

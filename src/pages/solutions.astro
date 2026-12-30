@@ -4,19 +4,23 @@ import PageHero from '../components/PageHero.astro';
 import Marquee from '../components/Marquee.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { getMarqueeItems, getSolutionDetails } from '../lib/content';
+import { cms } from '../data/cms';
+
+const t = cms.text.solutions;
+const s = cms.text.shared;
 
 const details = getSolutionDetails();
 ---
 
 <BaseLayout
-  title="Business Laptop Solutions for Startups, SMEs and IT Teams | Kochi Laptops"
-  description="Laptop rental setups for startups, growing SMEs, IT and software teams, training institutions and corporate project teams in Kochi and Ernakulam."
+  title={t.title}
+  description={t.description}
 >
   <PageHero
-    breadcrumb={[{ label: 'Home', href: '/' }, { label: 'Business Solutions' }]}
-    eyebrow="Business solutions"
-    title="The right laptops for how your team works."
-    sub="Startups, SMEs, IT companies, training centres and project teams each need something different. Here’s how we set each one up."
+    breadcrumb={[{ label: s.breadcrumbHome, href: '/' }, { label: t.breadcrumb }]}
+    eyebrow={t.eyebrow}
+    title={t.heroTitle}
+    sub={t.sub}
   />
 
   <Marquee items={getMarqueeItems()} />
@@ -32,13 +36,13 @@ const details = getSolutionDetails();
               <p class="solution-desc">{item.d}</p>
             </div>
             <div class="solution-side">
-              <span class="side-label">HOW WE HELP</span>
+              <span class="side-label">{t.helpLabel}</span>
               <ul class="help-list">
                 {item.help.map((line) => (
                   <li><span aria-hidden="true">✓</span>{line}</li>
                 ))}
               </ul>
-              <div class="fit">Suggested: <strong>{item.fit}</strong></div>
+              <div class="fit">{t.suggested} <strong>{item.fit}</strong></div>
             </div>
           </article>
         ))

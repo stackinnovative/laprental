@@ -4,20 +4,25 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 import Icon from '../components/Icon.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import { site } from '../data/site';
+import { cms } from '../data/cms';
+import { fill } from '../lib/text';
+
+const t = cms.text.contact;
+const s = cms.text.shared;
 ---
 
 <BaseLayout
-  title="Request a Quote | Kochi Laptops"
-  description="Request a custom laptop rental quote for your team in Kochi and Ernakulam. Minimum 4 laptops for 6 months."
+  title={t.title}
+  description={t.description}
 >
   <section id="quote" class="quote-hero">
     <div class="glow quote-glow" aria-hidden="true"></div>
     <div class="wrap split quote-hero-inner">
       <div class="quote-intro rv">
-        <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Contact & Quote' }]} tone="dark" />
-        <p class="eyebrow eyebrow--orange">Request a quote</p>
-        <h1 class="quote-title">Tell us what you need. Get a quote fast.</h1>
-        <p class="quote-lead">Share your team size and timeline. We’ll send a custom rental proposal.</p>
+        <Breadcrumb items={[{ label: s.breadcrumbHome, href: '/' }, { label: t.breadcrumb }]} tone="dark" />
+        <p class="eyebrow eyebrow--orange">{t.eyebrow}</p>
+        <h1 class="quote-title">{t.heroTitle}</h1>
+        <p class="quote-lead">{t.heroLead}</p>
 
         <ul class="contact-lines">
           <li>
@@ -35,7 +40,7 @@ import { site } from '../data/site';
           <li>
             <span class="contact-line">
               <span class="contact-icon"><Icon name="pin" size={18} /></span>
-              Serving {site.serviceArea}
+              {fill(t.servingLabel, { area: site.serviceArea })}
             </span>
           </li>
         </ul>
@@ -50,33 +55,33 @@ import { site } from '../data/site';
   <section class="section">
     <div class="wrap">
       <div class="area-head rv">
-        <p class="eyebrow">Service area</p>
-        <h2 class="h2">Serving Kochi &amp; Ernakulam.</h2>
-        <p class="lead">Expanding across Kerala. Outside Kochi? Ask us anyway.</p>
+        <p class="eyebrow">{t.areaEyebrow}</p>
+        <h2 class="h2">{fill(t.areaTitle, { area: site.serviceArea })}</h2>
+        <p class="lead">{t.areaLead}</p>
       </div>
 
       <div class="split area-grid">
-        <div class="rv map-slot" data-picture-slot="">Google Map – service area</div>
+        <div class="rv map-slot" data-picture-slot="">{t.mapPlaceholder}</div>
 
         <div class="area-cards">
           <a class="card rv area-card" href={site.whatsappHref}>
             <span class="area-icon area-icon--orange"><Icon name="whatsapp" size={22} /></span>
             <span class="area-text">
-              <strong>WhatsApp</strong>
-              <span>Fastest reply · {site.whatsappDisplay}</span>
+              <strong>{t.whatsappCard}</strong>
+              <span>{fill(t.whatsappNote, { display: site.whatsappDisplay })}</span>
             </span>
           </a>
           <a class="card rv area-card" href={site.phoneHref}>
             <span class="area-icon"><Icon name="phone" size={22} /></span>
             <span class="area-text">
-              <strong>Call us</strong>
+              <strong>{t.callCard}</strong>
               <span>{site.phoneDisplay}</span>
             </span>
           </a>
           <a class="card rv area-card" href={`mailto:${site.email}`}>
             <span class="area-icon"><Icon name="mail" size={22} /></span>
             <span class="area-text">
-              <strong>Email</strong>
+              <strong>{t.emailCard}</strong>
               <span>{site.email}</span>
             </span>
           </a>

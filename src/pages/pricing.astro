@@ -4,6 +4,8 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
 import { pricing } from '../data/site';
+import { cms } from '../data/cms';
+import { fill } from '../lib/text';
 import {
   formatPrice,
   getExampleRows,
@@ -13,25 +15,27 @@ import {
 } from '../lib/content';
 
 const entry = formatPrice(pricing.monthly.entry);
+const t = cms.text.pricing;
+const s = cms.text.shared;
 const exampleRows = getExampleRows();
 const teams = getTeamExamples();
 const payTerms = getPayTerms();
 ---
 
 <BaseLayout
-  title={`Laptop Rental Pricing from ${entry}/month | Kochi Laptops`}
-  description={`Business laptops from ${entry} per laptop per month. Minimum ${pricing.minLaptops} laptops for ${pricing.minMonths} months. GST extra. Clear terms, no surprises.`}
+  title={fill(t.title, { price: entry })}
+  description={fill(t.description, { price: entry, minLaptops: pricing.minLaptops, minMonths: pricing.minMonths })}
 >
   <section class="pricing-hero">
     <div class="dotgrid" aria-hidden="true"></div>
     <div class="wrap split pricing-hero-inner">
       <div class="hero-main rv">
-        <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Rental Pricing' }]} tone="dark" />
-        <p class="eyebrow eyebrow--orange">Simple pricing</p>
-        <h1 class="hero-title">Clear terms. No surprises.</h1>
+        <Breadcrumb items={[{ label: s.breadcrumbHome, href: '/' }, { label: t.breadcrumb }]} tone="dark" />
+        <p class="eyebrow eyebrow--orange">{t.eyebrow}</p>
+        <h1 class="hero-title">{t.heroTitle}</h1>
         <div class="price-big">
           <span class="price-num">{entry}</span>
-          <span class="price-unit">per laptop / month</span>
+          <span class="price-unit">{t.perLaptopMonth}</span>
         </div>
         <ul class="bullets">
           {getPricingBullets().map((item) => (
@@ -41,7 +45,7 @@ const payTerms = getPayTerms();
       </div>
 
       <div class="example rv">
-        <h2 class="example-title">Example: a team of {pricing.minLaptops}</h2>
+        <h2 class="example-title">{fill(t.exampleTitle, { minLaptops: pricing.minLaptops })}</h2>
         <dl class="example-rows">
           {
             exampleRows.map((row) => (
@@ -52,8 +56,8 @@ const payTerms = getPayTerms();
             ))
           }
         </dl>
-        <p class="example-note">Illustrative only. GST, security deposit and delivery charges are extra and shown in your quotation.</p>
-        <a class="btn btn-go" href="/contact">Get my exact price</a>
+        <p class="example-note">{t.exampleNote}</p>
+        <a class="btn btn-go" href="/contact">{t.exampleCta}</a>
       </div>
     </div>
   </section>
@@ -61,38 +65,38 @@ const payTerms = getPayTerms();
   <section class="section">
     <div class="wrap">
       <div class="section-head rv">
-        <p class="eyebrow">Examples by team size</p>
-        <h2 class="h2">What your monthly rent could look like.</h2>
-        <p class="lead">At the entry rate of {entry} per laptop per month. Your quote depends on the models and quantity you choose.</p>
+        <p class="eyebrow">{t.teamEyebrow}</p>
+        <h2 class="h2">{t.teamTitle}</h2>
+        <p class="lead">{fill(t.teamLead, { price: entry })}</p>
       </div>
       <div class="g3">
         {
           teams.map((team) => (
             <div class="card rv team">
               <span class="team-label">{team.label}</span>
-              <div class="team-monthly disp">{team.monthly}<span>/month</span></div>
+              <div class="team-monthly disp">{team.monthly}<span>{t.teamPerMonth}</span></div>
               <div class="team-row team-row--top">
-                <span>{pricing.advanceMonths}-month advance</span>
+                <span>{fill(t.teamAdvanceLabel, { advanceMonths: pricing.advanceMonths })}</span>
                 <strong>{team.advance}</strong>
               </div>
               <div class="team-row">
-                <span>{pricing.minMonths}-month total</span>
+                <span>{fill(t.teamTotalLabel, { minMonths: pricing.minMonths })}</span>
                 <strong>{team.total}</strong>
               </div>
             </div>
           ))
         }
       </div>
-      <p class="fine rv">All figures exclude GST, security deposit and delivery charges.</p>
+      <p class="fine rv">{t.teamFine}</p>
     </div>
   </section>
 
   <section class="section section--soft">
     <div class="wrap split">
       <div class="rv section-head section-head--left">
-        <p class="eyebrow">Payment terms</p>
-        <h2 class="h2">How billing works.</h2>
-        <p class="lead">Simple rules, written into your rental agreement before delivery.</p>
+        <p class="eyebrow">{t.termsEyebrow}</p>
+        <h2 class="h2">{t.termsTitle}</h2>
+        <p class="lead">{t.termsLead}</p>
       </div>
       <ol class="terms">
         {

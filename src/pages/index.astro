@@ -5,6 +5,7 @@ import Marquee from '../components/Marquee.astro';
 import CtaBand from '../components/CtaBand.astro';
 import JsonLd from '../components/JsonLd.astro';
 import { site } from '../data/site';
+import { cms } from '../data/cms';
 import {
   getBuyingDrawbacks,
   getFaqs,
@@ -20,14 +21,16 @@ const solutions = getSolutions();
 const quotes = getQuotePlaceholders();
 const faqs = getFaqs();
 
+const t = cms.text.home;
+const s = cms.text.shared;
+
 // Phone is left out of LocalBusiness until the client supplies the real number (TODO-CLIENT.md).
 const localBusinessJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
   name: site.brandName,
   url: site.url,
-  description:
-    'Business laptops on monthly rent in Kochi and Ernakulam. Minimum 4 laptops for 6 months, with engineer visits and on-call support.',
+  description: cms.text.home.description,
   areaServed: [
     { '@type': 'City', name: 'Kochi' },
     { '@type': 'City', name: 'Ernakulam' },
@@ -46,8 +49,8 @@ const faqJsonLd = {
 ---
 
 <BaseLayout
-  title="Business Laptop Rentals in Kochi | Kochi Laptops"
-  description="Business laptops on monthly rent in Kochi and Ernakulam. Minimum 4 laptops for 6 months, with engineer visits and on-call support."
+  title={t.title}
+  description={t.description}
 >
   <Fragment slot="head">
     <JsonLd data={localBusinessJsonLd} />
@@ -60,15 +63,15 @@ const faqJsonLd = {
   <section class="section" aria-labelledby="why-title">
     <div class="wrap">
       <div class="section-head rv">
-        <p class="eyebrow">Why rent?</p>
-        <h2 id="why-title" class="h2">Why rent instead of buying?</h2>
-        <p class="lead">Buying laptops for a growing team ties up cash you need elsewhere. Renting turns it into a small, fixed monthly cost.</p>
+        <p class="eyebrow">{t.whyEyebrow}</p>
+        <h2 id="why-title" class="h2">{t.whyTitle}</h2>
+        <p class="lead">{t.whyLead}</p>
       </div>
 
       <div class="g2 why-grid">
         <div class="why-card why-buy rv">
-          <p class="eyebrow eyebrow--muted">Buying</p>
-          <h3 class="why-title why-title--muted">Big cheque today. Your problem tomorrow.</h3>
+          <p class="eyebrow eyebrow--muted">{t.buyEyebrow}</p>
+          <h3 class="why-title why-title--muted">{t.buyTitle}</h3>
           <ul class="check-list">
             {getBuyingDrawbacks().map((item) => (
               <li><span class="mark mark--no" aria-hidden="true">✕</span>{item}</li>
@@ -78,8 +81,8 @@ const faqJsonLd = {
 
         <div class="why-card why-rent rv">
           <div class="glow why-glow" aria-hidden="true"></div>
-          <p class="eyebrow eyebrow--orange">Renting with us</p>
-          <h3 class="why-title">Small monthly rent. We handle the rest.</h3>
+          <p class="eyebrow eyebrow--orange">{t.rentEyebrow}</p>
+          <h3 class="why-title">{t.rentTitle}</h3>
           <ul class="check-list check-list--light">
             {getRentingBenefits().map((item) => (
               <li><span class="mark mark--yes" aria-hidden="true">✓</span>{item}</li>
@@ -94,8 +97,8 @@ const faqJsonLd = {
   <section id="how" class="section section--soft" aria-labelledby="how-title">
     <div class="wrap">
       <div class="section-head section-head--narrow rv">
-        <p class="eyebrow">How it works</p>
-        <h2 id="how-title" class="h2">From enquiry to working desks in 5 steps.</h2>
+        <p class="eyebrow">{t.howEyebrow}</p>
+        <h2 id="how-title" class="h2">{t.howTitle}</h2>
       </div>
 
       <div class="steps-wrap">
@@ -117,8 +120,8 @@ const faqJsonLd = {
   <section class="section" aria-labelledby="industries-title">
     <div class="wrap">
       <div class="section-head section-head--wide rv">
-        <p class="eyebrow">Industries we serve</p>
-        <h2 id="industries-title" class="h2">Built for teams that move fast.</h2>
+        <p class="eyebrow">{t.industriesEyebrow}</p>
+        <h2 id="industries-title" class="h2">{t.industriesTitle}</h2>
       </div>
 
       <div class="g3 industries">
@@ -130,9 +133,9 @@ const faqJsonLd = {
           </article>
         ))}
         <a class="card rv industry-all" href="/solutions">
-          <h3 class="industry-title">See all business solutions</h3>
+          <h3 class="industry-title">{t.seeAllTitle}</h3>
           <span class="industry-link">
-            Explore solutions
+            {t.seeAllLink}
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
           </span>
         </a>
@@ -144,8 +147,8 @@ const faqJsonLd = {
   <section class="section" aria-labelledby="quotes-title">
     <div class="wrap">
       <div class="section-head section-head--wide rv">
-        <p class="eyebrow">What clients say</p>
-        <h2 id="quotes-title" class="h2">Trusted by teams in Kochi.</h2>
+        <p class="eyebrow">{t.quotesEyebrow}</p>
+        <h2 id="quotes-title" class="h2">{t.quotesTitle}</h2>
       </div>
 
       <div class="g3 quotes">
@@ -164,10 +167,10 @@ const faqJsonLd = {
   <section class="section section--soft" aria-labelledby="faq-title">
     <div class="wrap split">
       <div class="faq-intro rv">
-        <p class="eyebrow">FAQ</p>
-        <h2 id="faq-title" class="h2 faq-title">Questions businesses ask us.</h2>
-        <p class="lead lead--small">Can’t find your answer? Message us on WhatsApp and we’ll reply.</p>
-        <a class="btn btn-navy faq-cta" href="/pricing">See full pricing</a>
+        <p class="eyebrow">{t.faqEyebrow}</p>
+        <h2 id="faq-title" class="h2 faq-title">{t.faqTitle}</h2>
+        <p class="lead lead--small">{t.faqLead}</p>
+        <a class="btn btn-navy faq-cta" href="/pricing">{t.faqCta}</a>
       </div>
 
       <div class="faq-list">

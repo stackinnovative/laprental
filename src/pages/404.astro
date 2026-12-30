@@ -1,20 +1,23 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { cms } from '../data/cms';
+
+const t = cms.text.notFound;
 ---
 
 <BaseLayout
-  title="Page Not Found | Kochi Laptops"
-  description="This page could not be found. Go back to Kochi Laptops for business laptop rentals in Kochi and Ernakulam."
+  title={t.title}
+  description={t.description}
   noindex={true}
 >
   <section class="notfound">
     <div class="wrap notfound-inner">
-      <p class="eyebrow">Error 404</p>
-      <h1>Page not found</h1>
-      <p class="lead">The page you are looking for has moved or does not exist.</p>
+      <p class="eyebrow">{t.eyebrow}</p>
+      <h1>{t.heading}</h1>
+      <p class="lead">{t.lead}</p>
       <div class="cta-row">
-        <a class="btn btn-go btn-lg" href="/">Back to home</a>
-        <a class="btn btn-ghost btn-lg" href="/laptops">See laptop models</a>
+        <a class="btn btn-go btn-lg" href="/">{t.home}</a>
+        <a class="btn btn-ghost btn-lg" href="/laptops">{t.models}</a>
       </div>
     </div>
   </section>

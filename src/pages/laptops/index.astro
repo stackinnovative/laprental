@@ -4,20 +4,24 @@ import PageHero from '../../components/PageHero.astro';
 import ModelCard from '../../components/ModelCard.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { getIncludes, getModels } from '../../lib/content';
+import { cms } from '../../data/cms';
+
+const t = cms.text.laptops;
+const s = cms.text.shared;
 
 const models = getModels();
 const includes = getIncludes();
 ---
 
 <BaseLayout
-  title="Laptop Models | Kochi Laptops"
-  description="Business laptops for every role: Entry-level, Professional and Premium. Gen 8+ processors and Windows 11 preloaded, rented monthly in Kochi and Ernakulam."
+  title={t.title}
+  description={t.description}
 >
   <PageHero
-    breadcrumb={[{ label: 'Home', href: '/' }, { label: 'Laptop Models' }]}
-    eyebrow="Laptop models"
-    title="Business laptops for every role."
-    sub="Three categories, all with 8th Gen or newer processors and Windows 11 preloaded. Exact models depend on current stock."
+    breadcrumb={[{ label: s.breadcrumbHome, href: '/' }, { label: t.breadcrumb }]}
+    eyebrow={t.eyebrow}
+    title={t.heroTitle}
+    sub={t.sub}
   />
 
   <section class="section section--soft models-section">
@@ -31,8 +35,8 @@ const includes = getIncludes();
   <section class="section">
     <div class="wrap">
       <div class="section-head rv">
-        <p class="eyebrow">Every laptop includes</p>
-        <h2 class="h2">The basics are already sorted.</h2>
+        <p class="eyebrow">{t.includesEyebrow}</p>
+        <h2 class="h2">{t.includesTitle}</h2>
       </div>
       <div class="g4">
         {

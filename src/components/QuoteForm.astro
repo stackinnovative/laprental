@@ -2,6 +2,23 @@
 import { pricing, site } from '../data/site';
 import Icon from './Icon.astro';
 import { getQuoteConfigurations, getQuoteDurations } from '../lib/content';
+import { cms } from '../data/cms';
+import { fill } from '../lib/text';
+
+const f = cms.text.form;
+const s = cms.text.shared;
+// Validation messages for the browser script (src/scripts/quote-form.js).
+const messages = JSON.stringify({
+  company: f.errorCompany,
+  name: f.errorName,
+  phone: f.errorPhone,
+  email: f.errorEmail,
+  location: f.errorLocation,
+  laptops: fill(f.errorLaptops, { minLaptops: pricing.minLaptops }),
+  highlight: f.errorHighlight,
+  notSetUp: f.errorNotSetUp,
+  send: f.errorSend,
+});
 
 const configurations = getQuoteConfigurations();
 const durations = getQuoteDurations();
@@ -10,10 +27,10 @@ const durations = getQuoteDurations();
 <div class="quote-panel" data-quote-panel>
   <!-- Without JavaScript the form can't send, so point to direct contact instead. -->
   <div class="no-js-note">
-    <p>This form needs JavaScript. You can still reach us directly:</p>
+    <p>{f.noJsNote}</p>
     <div class="no-js-links">
-      <a class="btn btn-go btn-sm" href={site.whatsappHref}>WhatsApp us</a>
-      <a class="btn btn-ghost btn-sm" href={site.phoneHref}>Call us</a>
+      <a class="btn btn-go btn-sm" href={site.whatsappHref}>{f.whatsappUs}</a>
+      <a class="btn btn-ghost btn-sm" href={site.phoneHref}>{f.callUs}</a>
     </div>
   </div>
 
@@ -22,49 +39,50 @@ const durations = getQuoteDurations();
     data-quote-form
     data-whatsapp={site.whatsappHref}
     data-min-laptops={pricing.minLaptops}
+    data-messages={messages}
     novalidate
   >
-    <p class="required-note"><span class="req" aria-hidden="true">*</span> Required</p>
+    <p class="required-note"><span class="req" aria-hidden="true">*</span> {f.required}</p>
 
     <div class="formgrid">
       <div class="field">
-        <label for="q-company">Company name <span class="req" aria-hidden="true">*</span></label>
-        <input id="q-company" name="company" type="text" autocomplete="organization" placeholder="Acme Technologies" required aria-describedby="q-company-error" />
+        <label for="q-company">{f.companyLabel} <span class="req" aria-hidden="true">*</span></label>
+        <input id="q-company" name="company" type="text" autocomplete="organization" placeholder={f.companyPlaceholder} required aria-describedby="q-company-error" />
         <p class="field-error" id="q-company-error" hidden></p>
       </div>
 
       <div class="field">
-        <label for="q-name">Contact person <span class="req" aria-hidden="true">*</span></label>
-        <input id="q-name" name="name" type="text" autocomplete="name" placeholder="Your name" required aria-describedby="q-name-error" />
+        <label for="q-name">{f.nameLabel} <span class="req" aria-hidden="true">*</span></label>
+        <input id="q-name" name="name" type="text" autocomplete="name" placeholder={f.namePlaceholder} required aria-describedby="q-name-error" />
         <p class="field-error" id="q-name-error" hidden></p>
       </div>
 
       <div class="field">
-        <label for="q-phone">Mobile number <span class="req" aria-hidden="true">*</span></label>
-        <input id="q-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91" required aria-describedby="q-phone-error" />
+        <label for="q-phone">{f.phoneLabel} <span class="req" aria-hidden="true">*</span></label>
+        <input id="q-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder={f.phonePlaceholder} required aria-describedby="q-phone-error" />
         <p class="field-error" id="q-phone-error" hidden></p>
       </div>
 
       <div class="field">
-        <label for="q-email">Email <span class="req" aria-hidden="true">*</span></label>
-        <input id="q-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required aria-describedby="q-email-error" />
+        <label for="q-email">{f.emailLabel} <span class="req" aria-hidden="true">*</span></label>
+        <input id="q-email" name="email" type="email" autocomplete="email" placeholder={f.emailPlaceholder} required aria-describedby="q-email-error" />
         <p class="field-error" id="q-email-error" hidden></p>
       </div>
 
       <div class="field">
-        <label for="q-location">Business location <span class="req" aria-hidden="true">*</span></label>
-        <input id="q-location" name="location" type="text" autocomplete="street-address" placeholder="Kakkanad, Kochi" required aria-describedby="q-location-error" />
+        <label for="q-location">{f.locationLabel} <span class="req" aria-hidden="true">*</span></label>
+        <input id="q-location" name="location" type="text" autocomplete="street-address" placeholder={f.locationPlaceholder} required aria-describedby="q-location-error" />
         <p class="field-error" id="q-location-error" hidden></p>
       </div>
 
       <div class="field">
-        <label for="q-laptops">Number of laptops <span class="req" aria-hidden="true">*</span></label>
-        <input id="q-laptops" name="laptops" type="number" inputmode="numeric" min={pricing.minLaptops} step="1" placeholder={`Minimum ${pricing.minLaptops}`} required aria-describedby="q-laptops-error" />
+        <label for="q-laptops">{f.laptopsLabel} <span class="req" aria-hidden="true">*</span></label>
+        <input id="q-laptops" name="laptops" type="number" inputmode="numeric" min={pricing.minLaptops} step="1" placeholder={fill(f.laptopsPlaceholder, { minLaptops: pricing.minLaptops })} required aria-describedby="q-laptops-error" />
         <p class="field-error" id="q-laptops-error" hidden></p>
       </div>
 
       <div class="field">
-        <label for="q-configuration">Configuration</label>
+        <label for="q-configuration">{f.configurationLabel}</label>
         <select id="q-configuration" name="configuration">
           {configurations.map((option) => (
             <option value={option.value} selected={option.value === 'not-sure'}>{option.label}</option>
@@ -73,7 +91,7 @@ const durations = getQuoteDurations();
       </div>
 
       <div class="field">
-        <label for="q-duration">Rental duration</label>
+        <label for="q-duration">{f.durationLabel}</label>
         <select id="q-duration" name="duration">
           {durations.map((option) => (
             <option value={option.value} selected={option.value === '6'}>{option.label}</option>
@@ -82,13 +100,13 @@ const durations = getQuoteDurations();
       </div>
 
       <div class="field field--wide">
-        <label for="q-deployment">Expected deployment date</label>
+        <label for="q-deployment">{f.deploymentLabel}</label>
         <input id="q-deployment" name="deployment" type="date" />
       </div>
 
       <div class="field field--wide">
-        <label for="q-notes">Anything else?</label>
-        <textarea id="q-notes" name="notes" rows="3" placeholder="Software, delivery timing, other needs"></textarea>
+        <label for="q-notes">{f.notesLabel}</label>
+        <textarea id="q-notes" name="notes" rows="3" placeholder={f.notesPlaceholder}></textarea>
       </div>
     </div>
 
@@ -99,18 +117,18 @@ const durations = getQuoteDurations();
 
     <div class="form-status" data-status role="alert" hidden>
       <p data-status-text></p>
-      <a href={site.whatsappHref}>Message us on WhatsApp</a>
+      <a href={site.whatsappHref}>{f.statusWhatsapp}</a>
     </div>
 
-    <button class="btn btn-go btn-lg submit" type="submit">Send my request</button>
-    <p class="form-fine">Your request goes to our team by email.</p>
+    <button class="btn btn-go btn-lg submit" type="submit">{f.submit}</button>
+    <p class="form-fine">{f.fine}</p>
   </form>
 
   <div class="quote-success" data-success hidden>
     <span class="success-icon" aria-hidden="true"><Icon name="check" size={28} /></span>
-    <h2 class="success-title" data-success-heading tabindex="-1">Thanks! We got your request.</h2>
-    <p class="success-text">Our team will call you soon with your quotation.</p>
-    <a class="btn btn-go btn-lg" data-whatsapp-link href={site.whatsappHref}>Also send on WhatsApp</a>
+    <h2 class="success-title" data-success-heading tabindex="-1">{f.successTitle}</h2>
+    <p class="success-text">{f.successText}</p>
+    <a class="btn btn-go btn-lg" data-whatsapp-link href={site.whatsappHref}>{f.successWhatsapp}</a>
   </div>
 </div>
 

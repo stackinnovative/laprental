@@ -1,6 +1,9 @@
 ---
 import type { Model } from '../lib/content';
 import { formatPrice } from '../lib/content';
+import { cms } from '../data/cms';
+
+const t = cms.text.shared;
 
 interface Props {
   model: Model;
@@ -17,18 +20,18 @@ const { model } = Astro.props;
       <span class="model-tag">{model.tag}</span>
     </div>
     <ul class="model-specs">
-      <li><span>Processor</span><strong>{model.cpu}</strong></li>
-      <li><span>Memory</span><strong>{model.ram}</strong></li>
-      <li><span>Storage</span><strong>{model.ssd}</strong></li>
-      <li><span>Best for</span><strong>{model.use}</strong></li>
+      <li><span>{t.labelProcessor}</span><strong>{model.cpu}</strong></li>
+      <li><span>{t.labelMemory}</span><strong>{model.ram}</strong></li>
+      <li><span>{t.labelStorage}</span><strong>{model.ssd}</strong></li>
+      <li><span>{t.labelBestFor}</span><strong>{model.use}</strong></li>
     </ul>
     <div class="model-foot">
       <div>
-        <div class="from">from</div>
-        <div class="price">{formatPrice(model.monthlyPrice)}<span>/mo</span></div>
+        <div class="from">{t.fromLabel}</div>
+        <div class="price">{formatPrice(model.monthlyPrice)}<span>{t.perMonth}</span></div>
       </div>
       <a class="btn btn-navy" href={`/laptops/${model.slug}`}>
-        View details<span class="visually-hidden"> for {model.name}</span>
+        {t.viewDetails}<span class="visually-hidden"> {t.viewDetailsFor} {model.name}</span>
       </a>
     </div>
   </div>

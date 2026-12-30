@@ -3,7 +3,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import JsonLd from '../../components/JsonLd.astro';
-import { site } from '../../data/site';
+import { pricing, site } from '../../data/site';
+import { cms } from '../../data/cms';
+import { fill } from '../../lib/text';
 import { formatPrice, getModels, type Model } from '../../lib/content';
 
 export function getStaticPaths() {
@@ -20,7 +22,9 @@ interface Props {
 const { model } = Astro.props;
 const others = getModels().filter((item) => item.slug !== model.slug);
 const price = formatPrice(model.monthlyPrice);
-const modelDescription = `${model.title} laptops on monthly rent in Kochi and Ernakulam. ${model.shortCpu}, ${model.ram} RAM, ${model.ssd}, Windows 11 preloaded.`;
+const t = cms.text.model;
+const s = cms.text.shared;
+const modelDescription = fill(t.descriptionTemplate, { title: model.title, cpu: model.shortCpu, ram: model.ram, ssd: model.ssd });
 const modelUrl = new URL(`/laptops/${model.slug}`, site.url).href;
 
 // Offer is only added once the client sets a monthly price (null = not yet set).
@@ -49,7 +53,7 @@ const productJsonLd = {
 ---
 
 <BaseLayout
-  title={`${model.title} Rental | Kochi Laptops`}
+  title={fill(t.titleTemplate, { title: model.title })}
   description={modelDescription}
 >
   <Fragment slot="head">
@@ -61,8 +65,8 @@ const productJsonLd = {
         <Breadcrumb
           tone="light"
           items={[
-            { label: 'Home', href: '/' },
-            { label: 'Laptop Models', href: '/laptops' },
+            { label: s.breadcrumbHome, href: '/' },
+            { label: cms.text.laptops.breadcrumb, href: '/laptops' },
             { label: model.title },
           ]}
         />
@@ -84,9 +88,9 @@ const productJsonLd = {
           <p class="detail-desc">{model.description}</p>
 
           <div class="price-row">
-            <span class="price-from">from</span>
+            <span class="price-from">{t.fromLabel}</span>
             <span class="price-value">{price}</span>
-            <span class="price-unit">/ laptop / month</span>
+            <span class="price-unit">{t.perLaptopMonth}</span>
           </div>
 
           <dl class="specs">
@@ -102,13 +106,13 @@ const productJsonLd = {
 
           <div class="cta-row">
             <a class="btn btn-go btn-lg" href={`/contact?model=${model.slug}`}>
-              Request a Quote
+              {t.requestQuote}
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
             </a>
-            <a class="btn btn-navy btn-lg" href={site.whatsappHref}>Ask on WhatsApp</a>
+            <a class="btn btn-navy btn-lg" href={site.whatsappHref}>{t.askWhatsapp}</a>
           </div>
 
-          <p class="fine-print">Minimum 4 laptops, 6 months. Price excludes GST. Final model depends on stock and is confirmed in your quotation.</p>
+          <p class="fine-print">{fill(t.fine, { minLaptops: pricing.minLaptops, minMonths: pricing.minMonths })}</p>
         </div>
       </div>
     </div>
@@ -116,7 +120,7 @@ const productJsonLd = {
 
   <section class="section other">
     <div class="wrap">
-      <h2 class="other-title rv">Other categories</h2>
+      <h2 class="other-title rv">{t.otherTitle}</h2>
       <div class="g2">
         {
           others.map((item) => (
@@ -124,7 +128,7 @@ const productJsonLd = {
               <span class="other-text">
                 <strong class="other-name">{item.title}</strong>
                 <span class="other-spec">
-                  {item.shortCpu} · {item.ram} · {item.ssd} · from {formatPrice(item.monthlyPrice)}/mo
+                  {item.shortCpu} · {item.ram} · {item.ssd} · {fill(t.otherPrice, { price: formatPrice(item.monthlyPrice) })}
                 </span>
               </span>
               <span class="other-arrow" aria-hidden="true">
