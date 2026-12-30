@@ -48,8 +48,8 @@ const docs = [
   { _id: 'laptopsPage', _type: 'laptopsPage', includes: keyed(seed.laptops.includes) },
   { _id: 'contactPage', _type: 'contactPage', configurations: keyed(seed.contact.configurations), durations: keyed(seed.contact.durations) },
   ...seed.models.map((m, i) => ({
-    _id: `model-${m.slug}`,
-    _type: 'model',
+    _id: `category-${m.slug}`,
+    _type: 'category',
     order: i + 1,
     name: m.name,
     title: m.title,
@@ -62,15 +62,33 @@ const docs = [
     ssd: m.ssd,
     use: m.use,
     description: m.description,
-    specs: keyed(m.specs),
+    monthlyPrice: m.monthlyPrice,
   })),
+  ...seed.models.flatMap((m) =>
+    m.products.map((p, i) => ({
+      _id: `product-${m.slug}-${i + 1}`,
+      _type: 'product',
+      order: i + 1,
+      name: p.name,
+      category: { _type: 'reference', _ref: `category-${m.slug}` },
+      processor: p.processor,
+      memory: p.memory,
+      storage: p.storage,
+      screen: p.screen,
+      os: p.os,
+      condition: p.condition,
+      note: p.note ?? '',
+    })),
+  ),
 ];
 
 // Pass --only=pageText to load just the page wording and leave other documents as they are.
 const only = process.argv.find((arg) => arg.startsWith('--only='))?.slice('--only='.length);
 const selected = only ? docs.filter((doc) => doc._type === only) : docs;
 
-const mutations = selected.map((doc) => ({ createOrReplace: doc }));
+// Old Entry, Professional and Premium documents, replaced by the categories above.
+const legacy = only ? [] : ['model-entry', 'model-professional', 'model-premium'].map((id) => ({ delete: { id } }));
+const mutations = [...legacy, ...selected.map((doc) => ({ createOrReplace: doc }))];
 const res = await fetch(`https://${projectId}.api.sanity.io/v2025-02-19/data/mutate/${dataset}`, {
   method: 'POST',
   headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },

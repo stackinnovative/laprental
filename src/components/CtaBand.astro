@@ -1,5 +1,5 @@
 ---
-import { pricing, site } from '../data/site';
+import { pricing, site, startingPrice } from '../data/site';
 import { formatPrice } from '../lib/content';
 import { cms } from '../data/cms';
 import { fill } from '../lib/text';
@@ -20,7 +20,7 @@ const { topGap = true } = Astro.props;
       <div class="glow cta-glow" aria-hidden="true"></div>
       <div class="cta-text">
         <h2 class="cta-title">{t.ctaTitle}</h2>
-        <p>{fill(t.ctaText, { price: formatPrice(pricing.monthly.entry), minLaptops: pricing.minLaptops, minMonths: pricing.minMonths })}</p>
+        <p>{fill(t.ctaText, { price: formatPrice(startingPrice()), minLaptops: pricing.minLaptops, minMonths: pricing.minMonths })}</p>
       </div>
       <div class="cta-actions">
         <a class="btn btn-go btn-lg" href="/contact">

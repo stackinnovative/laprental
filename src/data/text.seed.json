@@ -60,7 +60,7 @@
     "exampleCta": "Get my exact price",
     "teamEyebrow": "Examples by team size",
     "teamTitle": "What your monthly rent could look like.",
-    "teamLead": "At the entry rate of {price} per laptop per month. Your quote depends on the models and quantity you choose.",
+    "teamLead": "At the starting rate of {price} per laptop per month. Your quote depends on the models and quantity you choose.",
     "teamPerMonth": "/month",
     "teamAdvanceLabel": "{advanceMonths}-month advance",
     "teamTotalLabel": "{minMonths}-month total",
@@ -81,7 +81,7 @@
   },
   "laptops": {
     "title": "Laptop Models | Kochi Laptops",
-    "description": "Business laptops for every role: Entry-level, Professional and Premium. Gen 8+ processors and Windows 11 preloaded, rented monthly in Kochi and Ernakulam.",
+    "description": "Business laptops in Core i5 and Core i7 series, plus renewed options. Gen 8+ processors and Windows 11 Pro, rented monthly in Kochi and Ernakulam.",
     "breadcrumb": "Laptop Models",
     "eyebrow": "Laptop models",
     "heroTitle": "Business laptops for every role.",

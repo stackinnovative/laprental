@@ -12,27 +12,60 @@
     "whatsappHref": "https://wa.me/910000000000",
     "email": "[EMAIL ADDRESS]",
     "navLinks": [
-      { "label": "Laptops", "href": "/laptops" },
-      { "label": "Pricing", "href": "/pricing" },
-      { "label": "Solutions", "href": "/solutions" },
-      { "label": "About", "href": "/about" },
-      { "label": "Contact", "href": "/contact" }
+      {
+        "label": "Laptops",
+        "href": "/laptops"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing"
+      },
+      {
+        "label": "Solutions",
+        "href": "/solutions"
+      },
+      {
+        "label": "About",
+        "href": "/about"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact"
+      }
     ],
     "footerGroups": [
       {
         "title": "Rentals",
         "links": [
-          { "label": "Laptop models", "href": "/laptops" },
-          { "label": "Pricing", "href": "/pricing" },
-          { "label": "How it works", "href": "/#how" }
+          {
+            "label": "Laptop models",
+            "href": "/laptops"
+          },
+          {
+            "label": "Pricing",
+            "href": "/pricing"
+          },
+          {
+            "label": "How it works",
+            "href": "/#how"
+          }
         ]
       },
       {
         "title": "Company",
         "links": [
-          { "label": "About us", "href": "/about" },
-          { "label": "Solutions", "href": "/solutions" },
-          { "label": "Contact", "href": "/contact" }
+          {
+            "label": "About us",
+            "href": "/about"
+          },
+          {
+            "label": "Solutions",
+            "href": "/solutions"
+          },
+          {
+            "label": "Contact",
+            "href": "/contact"
+          }
         ]
       }
     ]
@@ -40,13 +73,18 @@
   "pricing": {
     "minLaptops": 4,
     "minMonths": 6,
-    "advanceMonths": 3,
-    "entry": 2000,
-    "professional": null,
-    "premium": null
+    "advanceMonths": 3
   },
   "home": {
-    "marquee": ["Startups", "SMEs", "IT & Software", "BPOs", "Digital agencies", "Training institutes", "Corporate project teams"],
+    "marquee": [
+      "Startups",
+      "SMEs",
+      "IT & Software",
+      "BPOs",
+      "Digital agencies",
+      "Training institutes",
+      "Corporate project teams"
+    ],
     "buyingDrawbacks": [
       "Large upfront cost locks up working capital",
       "Repairs and breakdowns are on you",
@@ -60,138 +98,381 @@
       "Engineer visits and on-call hardware support"
     ],
     "steps": [
-      { "n": "1", "t": "Share your needs", "d": "Tell us quantity, configuration, location and rental period." },
-      { "n": "2", "t": "Get a quotation", "d": "We send a custom rental proposal for your team." },
-      { "n": "3", "t": "Verify & sign", "d": "Quick business KYC, deposit and rental agreement." },
-      { "n": "4", "t": "We deliver", "d": "Laptops arrive configured and ready to use." },
-      { "n": "5", "t": "Ongoing support", "d": "Pay monthly. Get engineer visits and on-call help." }
+      {
+        "n": "1",
+        "t": "Share your needs",
+        "d": "Tell us quantity, configuration, location and rental period."
+      },
+      {
+        "n": "2",
+        "t": "Get a quotation",
+        "d": "We send a custom rental proposal for your team."
+      },
+      {
+        "n": "3",
+        "t": "Verify & sign",
+        "d": "Quick business KYC, deposit and rental agreement."
+      },
+      {
+        "n": "4",
+        "t": "We deliver",
+        "d": "Laptops arrive configured and ready to use."
+      },
+      {
+        "n": "5",
+        "t": "Ongoing support",
+        "d": "Pay monthly. Get engineer visits and on-call help."
+      }
     ],
     "solutions": [
-      { "k": "01 / STARTUPS", "t": "Startups", "d": "Get 4–20 laptops without burning your funding on hardware." },
-      { "k": "02 / SMEs", "t": "Growing SMEs", "d": "Equip new hires or a new office without a big purchase." },
-      { "k": "03 / IT & SOFTWARE", "t": "IT & software teams", "d": "Reliable machines for developers, agencies, BPOs and IT service firms." },
-      { "k": "04 / TRAINING", "t": "Training institutions", "d": "Set up computer labs and batches without owning the equipment." },
-      { "k": "05 / CORPORATE", "t": "Corporate project teams", "d": "Short-term laptops for projects, branches or extra staff." }
+      {
+        "k": "01 / STARTUPS",
+        "t": "Startups",
+        "d": "Get 4–20 laptops without burning your funding on hardware."
+      },
+      {
+        "k": "02 / SMEs",
+        "t": "Growing SMEs",
+        "d": "Equip new hires or a new office without a big purchase."
+      },
+      {
+        "k": "03 / IT & SOFTWARE",
+        "t": "IT & software teams",
+        "d": "Reliable machines for developers, agencies, BPOs and IT service firms."
+      },
+      {
+        "k": "04 / TRAINING",
+        "t": "Training institutions",
+        "d": "Set up computer labs and batches without owning the equipment."
+      },
+      {
+        "k": "05 / CORPORATE",
+        "t": "Corporate project teams",
+        "d": "Short-term laptops for projects, branches or extra staff."
+      }
     ],
     "faqs": [
-      { "q": "What is the minimum order?", "a": "You need to rent at least 4 laptops, for a minimum of 6 months." },
-      { "q": "How does payment work?", "a": "The first 3 months are paid in advance before delivery. This is adjusted against your first 3 months of rent, not an extra fee. After that, rent is paid monthly in advance." },
-      { "q": "Is GST included in the price?", "a": "No. Rates are exclusive of GST. GST, security deposit and any delivery charges are shown separately in your quotation." },
-      { "q": "Do I need to pay a security deposit?", "a": "A refundable security deposit may be needed, based on the laptop model and your requirement. The exact amount is shown in your quotation." },
-      { "q": "What support do I get?", "a": "Engineers visit your office at agreed intervals, and experienced hardware engineers are on call for issues. Exact coverage is set in your service agreement." },
-      { "q": "Which areas do you serve?", "a": "We currently serve Kochi and Ernakulam, with plans to expand across Kerala." }
+      {
+        "q": "What is the minimum order?",
+        "a": "You need to rent at least 4 laptops, for a minimum of 6 months."
+      },
+      {
+        "q": "How does payment work?",
+        "a": "The first 3 months are paid in advance before delivery. This is adjusted against your first 3 months of rent, not an extra fee. After that, rent is paid monthly in advance."
+      },
+      {
+        "q": "Is GST included in the price?",
+        "a": "No. Rates are exclusive of GST. GST, security deposit and any delivery charges are shown separately in your quotation."
+      },
+      {
+        "q": "Do I need to pay a security deposit?",
+        "a": "A refundable security deposit may be needed, based on the laptop model and your requirement. The exact amount is shown in your quotation."
+      },
+      {
+        "q": "What support do I get?",
+        "a": "Engineers visit your office at agreed intervals, and experienced hardware engineers are on call for issues. Exact coverage is set in your service agreement."
+      },
+      {
+        "q": "Which areas do you serve?",
+        "a": "We currently serve Kochi and Ernakulam, with plans to expand across Kerala."
+      }
     ],
     "testimonials": [
-      { "text": "[Client testimonial – add after first customers]", "name": "[Name]", "company": "[Company, Kochi]" },
-      { "text": "[Client testimonial – add after first customers]", "name": "[Name]", "company": "[Company, Kochi]" },
-      { "text": "[Client testimonial – add after first customers]", "name": "[Name]", "company": "[Company, Kochi]" }
+      {
+        "text": "[Client testimonial – add after first customers]",
+        "name": "[Name]",
+        "company": "[Company, Kochi]"
+      },
+      {
+        "text": "[Client testimonial – add after first customers]",
+        "name": "[Name]",
+        "company": "[Company, Kochi]"
+      },
+      {
+        "text": "[Client testimonial – add after first customers]",
+        "name": "[Name]",
+        "company": "[Company, Kochi]"
+      }
     ]
   },
   "models": [
     {
-      "slug": "entry",
-      "name": "Entry-level",
-      "title": "Entry-level Business",
-      "pill": "Office & admin",
-      "tag": "Office & admin",
-      "cpu": "Core i3 or equal",
-      "shortCpu": "Core i3",
-      "ram": "8GB",
-      "ssd": "256GB SSD",
-      "use": "Office apps, admin",
-      "description": "[DESCRIPTION]",
-      "specs": [
-        { "k": "Processor", "v": "Intel Core i3 or equivalent, Gen 8+" },
-        { "k": "Memory", "v": "8GB RAM" },
-        { "k": "Storage", "v": "256GB SSD" },
-        { "k": "Operating system", "v": "Windows 11 preloaded" },
-        { "k": "Best for", "v": "Office apps, admin" },
-        { "k": "Support", "v": "Engineer visits + on-call help" }
-      ]
-    },
-    {
-      "slug": "professional",
-      "name": "Professional",
-      "title": "Professional Business",
-      "pill": "For SMEs & professional teams",
-      "tag": "Most teams",
-      "cpu": "Core i5 or equal",
+      "slug": "i5",
+      "name": "Core i5 Business",
+      "title": "Core i5 Business Series",
+      "pill": "Business series",
+      "tag": "Business series",
+      "cpu": "Core i5 (10th–13th gen)",
       "shortCpu": "Core i5",
-      "ram": "8–16GB",
-      "ssd": "256–512GB SSD",
-      "use": "SMEs, pro teams",
-      "description": "A dependable all-rounder for everyday office and professional work. Business-series build, ready to use on delivery.",
-      "specs": [
-        { "k": "Processor", "v": "Intel Core i5 or equivalent, Gen 8+" },
-        { "k": "Memory", "v": "8GB – 16GB RAM" },
-        { "k": "Storage", "v": "256GB – 512GB SSD" },
-        { "k": "Operating system", "v": "Windows 11 preloaded" },
-        { "k": "Best for", "v": "SMEs and professional teams" },
-        { "k": "Support", "v": "Engineer visits + on-call help" }
-      ]
-    },
-    {
-      "slug": "premium",
-      "name": "Premium",
-      "title": "Premium Business",
-      "pill": "Power users",
-      "tag": "Power users",
-      "cpu": "Core i5/i7 or equal",
-      "shortCpu": "Core i5/i7",
       "ram": "16GB",
       "ssd": "512GB SSD",
-      "use": "Developers, managers",
+      "use": "Business series",
       "description": "[DESCRIPTION]",
-      "specs": [
-        { "k": "Processor", "v": "Intel Core i5/i7 or equivalent, Gen 8+" },
-        { "k": "Memory", "v": "16GB RAM" },
-        { "k": "Storage", "v": "512GB SSD" },
-        { "k": "Operating system", "v": "Windows 11 preloaded" },
-        { "k": "Best for", "v": "Developers, managers" },
-        { "k": "Support", "v": "Engineer visits + on-call help" }
+      "monthlyPrice": null,
+      "products": [
+        {
+          "name": "Business series (Dell, HP or Lenovo)",
+          "processor": "Intel Core i5 10th gen",
+          "memory": "16GB DDR4",
+          "storage": "512GB SSD",
+          "screen": "14\" FHD",
+          "os": "Windows 11 Pro",
+          "condition": "New",
+          "note": ""
+        },
+        {
+          "name": "Dell or Lenovo",
+          "processor": "Intel Core i5 11th gen",
+          "memory": "16GB DDR4",
+          "storage": "512GB SSD",
+          "screen": "14\" FHD",
+          "os": "Windows 11 Pro",
+          "condition": "New",
+          "note": ""
+        },
+        {
+          "name": "HP EliteBook",
+          "processor": "Intel Core i5 13th gen",
+          "memory": "16GB DDR5",
+          "storage": "512GB SSD",
+          "screen": "14\" FHD",
+          "os": "Windows 11 Pro",
+          "condition": "New",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "slug": "i7",
+      "name": "Core i7 Business",
+      "title": "Core i7 Business Series",
+      "pill": "Business series",
+      "tag": "Business series",
+      "cpu": "Core i7 (10th–11th gen)",
+      "shortCpu": "Core i7",
+      "ram": "16GB",
+      "ssd": "512GB SSD",
+      "use": "Business series",
+      "description": "[DESCRIPTION]",
+      "monthlyPrice": null,
+      "products": [
+        {
+          "name": "Business series (Dell, HP or Lenovo)",
+          "processor": "Intel Core i7 10th gen",
+          "memory": "16GB DDR4",
+          "storage": "512GB SSD",
+          "screen": "14\" FHD",
+          "os": "Windows 11 Pro",
+          "condition": "New",
+          "note": ""
+        },
+        {
+          "name": "Dell or Lenovo",
+          "processor": "Intel Core i7 11th gen",
+          "memory": "16GB DDR4",
+          "storage": "512GB SSD",
+          "screen": "14\" FHD",
+          "os": "Windows 11 Pro",
+          "condition": "New",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "slug": "renewed",
+      "name": "Renewed Business",
+      "title": "Renewed Business Laptops",
+      "pill": "Renewed",
+      "tag": "Renewed",
+      "cpu": "Core i5 (11th and 13th gen)",
+      "shortCpu": "Core i5",
+      "ram": "16GB",
+      "ssd": "512GB SSD",
+      "use": "Renewed",
+      "description": "[DESCRIPTION]",
+      "monthlyPrice": null,
+      "products": [
+        {
+          "name": "HP EliteBook 840 G10",
+          "processor": "Intel Core i5 13th gen",
+          "memory": "16GB DDR5",
+          "storage": "512GB SSD NVMe",
+          "screen": "14\" FHD touch",
+          "os": "Windows 11 Pro",
+          "condition": "Renewed",
+          "note": "3 years onsite warranty with ADP"
+        },
+        {
+          "name": "Dell Latitude 5420",
+          "processor": "Intel Core i5 11th gen",
+          "memory": "16GB DDR4",
+          "storage": "512GB SSD",
+          "screen": "14\" FHD",
+          "os": "Windows 11 Pro",
+          "condition": "Renewed",
+          "note": ""
+        }
       ]
     }
   ],
   "solutionDetails": [
-    { "n": "01", "t": "Startups", "d": "New companies that need 4–20 laptops without spending funding on hardware.", "help": ["Start with just 4 laptops", "No big upfront spend", "Add laptops as you hire"], "fit": "Entry-level or Professional" },
-    { "n": "02", "t": "Growing SMEs", "d": "Businesses adding staff or opening a new office.", "help": ["Equip new hires quickly", "One consolidated monthly bill", "Regular engineer health checks"], "fit": "Professional" },
-    { "n": "03", "t": "IT & software companies", "d": "Development teams, digital agencies, BPOs and IT service providers.", "help": ["Higher-spec machines for developers", "On-call hardware engineers", "Less downtime for your team"], "fit": "Premium or Professional" },
-    { "n": "04", "t": "Training institutions", "d": "Computer training centres, colleges and professional training organisations.", "help": ["Set up labs without buying", "Same configuration across a batch", "Maintenance handled for you"], "fit": "Entry-level" },
-    { "n": "05", "t": "Corporate project teams", "d": "Organisations that need laptops for projects, branches or extra staff.", "help": ["Laptops for the project period", "Deployed ready to use", "Clear terms for renewal"], "fit": "Professional or Premium" }
+    {
+      "n": "01",
+      "t": "Startups",
+      "d": "New companies that need 4–20 laptops without spending funding on hardware.",
+      "help": [
+        "Start with just 4 laptops",
+        "No big upfront spend",
+        "Add laptops as you hire"
+      ],
+      "fit": "Core i5 Business series"
+    },
+    {
+      "n": "02",
+      "t": "Growing SMEs",
+      "d": "Businesses adding staff or opening a new office.",
+      "help": [
+        "Equip new hires quickly",
+        "One consolidated monthly bill",
+        "Regular engineer health checks"
+      ],
+      "fit": "Core i5 Business series"
+    },
+    {
+      "n": "03",
+      "t": "IT & software companies",
+      "d": "Development teams, digital agencies, BPOs and IT service providers.",
+      "help": [
+        "Higher-spec machines for developers",
+        "On-call hardware engineers",
+        "Less downtime for your team"
+      ],
+      "fit": "Core i7 Business series"
+    },
+    {
+      "n": "04",
+      "t": "Training institutions",
+      "d": "Computer training centres, colleges and professional training organisations.",
+      "help": [
+        "Set up labs without buying",
+        "Same configuration across a batch",
+        "Maintenance handled for you"
+      ],
+      "fit": "Core i5 Business series"
+    },
+    {
+      "n": "05",
+      "t": "Corporate project teams",
+      "d": "Organisations that need laptops for projects, branches or extra staff.",
+      "help": [
+        "Laptops for the project period",
+        "Deployed ready to use",
+        "Clear terms for renewal"
+      ],
+      "fit": "Core i5 or i7 Business series"
+    }
   ],
   "about": {
     "usps": [
-      { "n": "01", "icon": "calendar", "t": "Regular engineer visits", "d": "Our engineers visit your office on a fixed schedule to check laptop health and catch problems early." },
-      { "n": "02", "icon": "shield", "t": "Business-series machines", "d": "Business-class laptops from reputed brands, picked for daily professional use." },
-      { "n": "03", "icon": "chip", "t": "Gen 8+ with Windows 11", "d": "8th Gen or newer processors with Windows 11 preloaded, so your team works on modern systems." },
-      { "n": "04", "icon": "headset", "t": "Engineers on call", "d": "Experienced hardware engineers on call to fix issues fast and cut downtime." }
+      {
+        "n": "01",
+        "icon": "calendar",
+        "t": "Regular engineer visits",
+        "d": "Our engineers visit your office on a fixed schedule to check laptop health and catch problems early."
+      },
+      {
+        "n": "02",
+        "icon": "shield",
+        "t": "Business-series machines",
+        "d": "Business-class laptops from reputed brands, picked for daily professional use."
+      },
+      {
+        "n": "03",
+        "icon": "chip",
+        "t": "Gen 8+ with Windows 11",
+        "d": "8th Gen or newer processors with Windows 11 preloaded, so your team works on modern systems."
+      },
+      {
+        "n": "04",
+        "icon": "headset",
+        "t": "Engineers on call",
+        "d": "Experienced hardware engineers on call to fix issues fast and cut downtime."
+      }
     ],
     "points": [
-      { "label": "OUR GOAL", "text": "Make professional computing affordable and easy for startups, SMEs and growing organisations.", "dark": true },
-      { "label": "WHAT WE DO", "text": "Rent business-series laptops monthly, deliver them ready to use, and support them on-site and on call.", "dark": false },
-      { "label": "WHERE WE WORK", "text": "Kochi and Ernakulam today, expanding across Kerala.", "dark": false }
+      {
+        "label": "OUR GOAL",
+        "text": "Make professional computing affordable and easy for startups, SMEs and growing organisations.",
+        "dark": true
+      },
+      {
+        "label": "WHAT WE DO",
+        "text": "Rent business-series laptops monthly, deliver them ready to use, and support them on-site and on call.",
+        "dark": false
+      },
+      {
+        "label": "WHERE WE WORK",
+        "text": "Kochi and Ernakulam today, expanding across Kerala.",
+        "dark": false
+      }
     ]
   },
   "laptops": {
     "includes": [
-      { "t": "Gen 8+ processors", "d": "8th Gen or newer Intel Core or equivalent." },
-      { "t": "Windows 11 preloaded", "d": "Ready to use on delivery, subject to hardware compatibility." },
-      { "t": "Engineer visits", "d": "Regular health checks at your office, on an agreed schedule." },
-      { "t": "On-call support", "d": "Experienced hardware engineers to fix issues fast." }
+      {
+        "t": "Gen 8+ processors",
+        "d": "8th Gen or newer Intel Core or equivalent."
+      },
+      {
+        "t": "Windows 11 preloaded",
+        "d": "Ready to use on delivery, subject to hardware compatibility."
+      },
+      {
+        "t": "Engineer visits",
+        "d": "Regular health checks at your office, on an agreed schedule."
+      },
+      {
+        "t": "On-call support",
+        "d": "Experienced hardware engineers to fix issues fast."
+      }
     ]
   },
   "contact": {
     "configurations": [
-      { "value": "not-sure", "label": "Not sure yet" },
-      { "value": "entry", "label": "Entry-level Business" },
-      { "value": "professional", "label": "Professional Business" },
-      { "value": "premium", "label": "Premium Business" }
+      {
+        "value": "not-sure",
+        "label": "Not sure yet"
+      },
+      {
+        "value": "i5",
+        "label": "Core i5 Business series"
+      },
+      {
+        "value": "i7",
+        "label": "Core i7 Business series"
+      },
+      {
+        "value": "renewed",
+        "label": "Renewed business laptops"
+      }
     ],
     "durations": [
-      { "value": "6", "label": "6 months" },
-      { "value": "12", "label": "12 months" },
-      { "value": "18", "label": "18 months" },
-      { "value": "24", "label": "24 months or more" }
+      {
+        "value": "6",
+        "label": "6 months"
+      },
+      {
+        "value": "12",
+        "label": "12 months"
+      },
+      {
+        "value": "18",
+        "label": "18 months"
+      },
+      {
+        "value": "24",
+        "label": "24 months or more"
+      }
     ]
   }
 }

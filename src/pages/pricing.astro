@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
-import { pricing } from '../data/site';
+import { pricing, startingPrice } from '../data/site';
 import { cms } from '../data/cms';
 import { fill } from '../lib/text';
 import {
@@ -14,7 +14,7 @@ import {
   getTeamExamples,
 } from '../lib/content';
 
-const entry = formatPrice(pricing.monthly.entry);
+const entry = formatPrice(startingPrice());
 const t = cms.text.pricing;
 const s = cms.text.shared;
 const exampleRows = getExampleRows();

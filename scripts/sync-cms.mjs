@@ -31,7 +31,7 @@ const QUERY = `{
     "navLinks": navLinks[]{ label, href },
     "footerGroups": footerGroups[]{ title, "links": links[]{ label, href } }
   },
-  "pricing": *[_id == "pricing"][0]{ minLaptops, minMonths, advanceMonths, entry, professional, premium },
+  "pricing": *[_id == "pricing"][0]{ minLaptops, minMonths, advanceMonths },
   "home": *[_id == "homePage"][0]{
     "marquee": marquee,
     buyingDrawbacks, rentingBenefits,
@@ -40,9 +40,11 @@ const QUERY = `{
     "faqs": faqs[]{ q, a },
     "testimonials": testimonials[]{ text, name, company }
   },
-  "models": *[_type == "model" && !(_id in path("drafts.**"))] | order(order asc){
-    "slug": slug.current, name, title, pill, tag, cpu, shortCpu, ram, ssd, use, description,
-    "specs": specs[]{ k, v }
+  "models": *[_type == "category" && !(_id in path("drafts.**"))] | order(order asc){
+    "slug": slug.current, name, title, pill, tag, cpu, shortCpu, ram, ssd, use, description, monthlyPrice,
+    "products": *[_type == "product" && references(^._id) && !(_id in path("drafts.**"))] | order(order asc){
+      name, processor, memory, storage, screen, os, condition, note
+    }
   },
   "solutionDetails": *[_id == "solutionsPage"][0].details[]{ n, t, d, help, fit },
   "about": *[_id == "aboutPage"][0]{

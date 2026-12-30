@@ -1,6 +1,6 @@
 // Content access layer. Pages read content only through these functions.
 // All content comes from the CMS (src/data/cms.json, built from Sanity). See scripts/sync-cms.mjs.
-import { pricing } from '../data/site';
+import { pricing, startingPrice } from '../data/site';
 import { cms } from '../data/cms';
 
 export interface LinkItem {
@@ -41,6 +41,17 @@ export interface Spec {
   v: string;
 }
 
+export interface Product {
+  name: string;
+  processor: string;
+  memory: string;
+  storage: string;
+  screen: string;
+  os: string;
+  condition: string;
+  note: string | null;
+}
+
 export interface Model {
   slug: string;
   name: string; // card title, e.g. "Entry-level"
@@ -54,7 +65,7 @@ export interface Model {
   use: string;
   monthlyPrice: number | null; // null = not yet set, shows [PRICE]
   description: string;
-  specs: Spec[];
+  products: Product[];
 }
 
 export interface Include {
@@ -154,18 +165,9 @@ export function formatPrice(amount: number | null): string {
   return amount === null ? '[PRICE]' : `₹${amount.toLocaleString('en-IN')}`;
 }
 
-// Prices come from the pricing document, matched by model slug.
-function priceFor(slug: string): number | null {
-  const prices: Record<string, number | null> = {
-    entry: pricing.monthly.entry,
-    professional: pricing.monthly.professional,
-    premium: pricing.monthly.premium,
-  };
-  return prices[slug] ?? null;
-}
-
+// Each category is one card on the models page. Its prices are set in the Studio.
 export function getModels(): Model[] {
-  return cms.models.map((model) => ({ ...model, monthlyPrice: priceFor(model.slug) }));
+  return cms.models;
 }
 
 export function getModelBySlug(slug: string): Model | undefined {
@@ -178,7 +180,7 @@ export function getIncludes(): Include[] {
 
 // ---------- Pricing ----------
 
-const entryPrice = pricing.monthly.entry;
+const entryPrice = startingPrice();
 
 // Team totals are multiples of the entry rate, so they update when the price changes.
 function forLaptops(count: number): number | null {

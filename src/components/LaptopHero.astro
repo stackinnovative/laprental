@@ -3,7 +3,7 @@
 // Without JS, global.css shows the open laptop.
 import { Image } from 'astro:assets';
 import logo from '../assets/logo-on-dark.png';
-import { pricing, site } from '../data/site';
+import { pricing, site, startingPrice } from '../data/site';
 import { formatPrice } from '../lib/content';
 import { cms } from '../data/cms';
 
@@ -69,7 +69,7 @@ const s = cms.text.shared;
                   </div>
                 </div>
                 <div style="display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(255,255,255,0.08)">
-                  <span style="padding: 1.8cqw 3.6cqw; border-right: 1px solid rgba(255,255,255,0.08)"><span style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: 2.8cqw; font-weight: 700">{formatPrice(pricing.monthly.entry)}</span><span style="font-size: 1.2cqw; color: #A9B8C9">per laptop / month</span></span>
+                  <span style="padding: 1.8cqw 3.6cqw; border-right: 1px solid rgba(255,255,255,0.08)"><span style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: 2.8cqw; font-weight: 700">{formatPrice(startingPrice())}</span><span style="font-size: 1.2cqw; color: #A9B8C9">per laptop / month</span></span>
                   <span style="padding: 1.8cqw 3.6cqw; border-right: 1px solid rgba(255,255,255,0.08)"><span style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: 2.8cqw; font-weight: 700">{pricing.minLaptops}+</span><span style="font-size: 1.2cqw; color: #A9B8C9">laptops minimum</span></span>
                   <span style="padding: 1.8cqw 3.6cqw"><span style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: 2.8cqw; font-weight: 700">{pricing.minMonths} mo</span><span style="font-size: 1.2cqw; color: #A9B8C9">minimum term</span></span>
                 </div>

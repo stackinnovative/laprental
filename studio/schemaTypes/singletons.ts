@@ -23,7 +23,7 @@ export const settings = defineType({
   preview: { prepare: () => ({ title: 'Site settings' }) },
 });
 
-// Prices live here now. Leave a price empty to show [PRICE] on the site.
+// Rental terms. Monthly prices are set per laptop category.
 export const pricing = defineType({
   name: 'pricing',
   title: 'Prices & rental terms',
@@ -32,9 +32,6 @@ export const pricing = defineType({
     defineField({ name: 'minLaptops', title: 'Minimum laptops', type: 'number', validation: (r) => r.required().integer().min(1) }),
     defineField({ name: 'minMonths', title: 'Minimum rental (months)', type: 'number', validation: (r) => r.required().integer().min(1) }),
     defineField({ name: 'advanceMonths', title: 'Months paid in advance', type: 'number', validation: (r) => r.required().integer().min(0) }),
-    defineField({ name: 'entry', title: 'Entry-level: monthly rent per laptop (₹)', type: 'number', validation: (r) => r.min(0) }),
-    defineField({ name: 'professional', title: 'Professional: monthly rent per laptop (₹)', type: 'number', validation: (r) => r.min(0) }),
-    defineField({ name: 'premium', title: 'Premium: monthly rent per laptop (₹)', type: 'number', validation: (r) => r.min(0) }),
   ],
   preview: { prepare: () => ({ title: 'Prices & rental terms' }) },
 });

@@ -31,9 +31,6 @@ export interface CmsPricing {
   minLaptops: number;
   minMonths: number;
   advanceMonths: number;
-  entry: number | null;
-  professional: number | null;
-  premium: number | null;
 }
 
 export interface CmsHome {
@@ -44,6 +41,17 @@ export interface CmsHome {
   solutions: { k: string; t: string; d: string }[];
   faqs: { q: string; a: string }[];
   testimonials: { text: string; name: string; company: string }[];
+}
+
+export interface CmsProduct {
+  name: string;
+  processor: string;
+  memory: string;
+  storage: string;
+  screen: string;
+  os: string;
+  condition: string;
+  note: string | null;
 }
 
 export interface CmsModel {
@@ -58,7 +66,8 @@ export interface CmsModel {
   ssd: string;
   use: string;
   description: string;
-  specs: { k: string; v: string }[];
+  monthlyPrice: number | null;
+  products: CmsProduct[];
 }
 
 export interface CmsContent {

@@ -95,10 +95,13 @@ const productJsonLd = {
 
           <dl class="specs">
             {
-              model.specs.map((spec) => (
+              model.products.map((product) => (
                 <div class="spec-row">
-                  <dt>{spec.k}</dt>
-                  <dd>{spec.v}</dd>
+                  <dt>{product.name}</dt>
+                  <dd>
+                    {[product.processor, product.memory, product.storage, product.screen, product.os].join(' · ')}
+                    {product.note && <span class="product-note"> · {product.note}</span>}
+                  </dd>
                 </div>
               ))
             }

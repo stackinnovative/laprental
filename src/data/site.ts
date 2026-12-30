@@ -5,19 +5,15 @@ import { cms } from './cms';
 
 export const site = cms.settings;
 
-// Prices and rental terms. null = not yet set in Sanity; shows [PRICE] on the site.
-export const pricing: {
-  minLaptops: number;
-  minMonths: number;
-  advanceMonths: number;
-  monthly: { entry: number | null; professional: number | null; premium: number | null };
-} = {
+// Rental terms. Monthly prices are set per category in the Studio.
+export const pricing = {
   minLaptops: cms.pricing.minLaptops,
   minMonths: cms.pricing.minMonths,
   advanceMonths: cms.pricing.advanceMonths,
-  monthly: {
-    entry: cms.pricing.entry,
-    professional: cms.pricing.professional,
-    premium: cms.pricing.premium,
-  },
 };
+
+// Lowest monthly price across categories that have one. null = no price set yet (shows [PRICE]).
+export function startingPrice(): number | null {
+  const prices = cms.models.map((model) => model.monthlyPrice).filter((p): p is number => p !== null);
+  return prices.length ? Math.min(...prices) : null;
+}

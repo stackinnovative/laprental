@@ -7,3 +7,7 @@ dist/
 
 # Generated at build time by scripts/sync-cms.mjs
 src/data/cms.json
+
+# Studio build output
+studio/.sanity/
+studio/dist/
